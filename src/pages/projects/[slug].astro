@@ -4,6 +4,7 @@ import FramedShot from '../../components/home/FramedShot.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import Lightbox from '../../components/islands/Lightbox';
 import FactsBlock from '../../components/project/FactsBlock.astro';
+import MoreProjects from '../../components/project/MoreProjects.astro';
 import ProjectLinks from '../../components/project/ProjectLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPeriod } from '../../lib/format';
@@ -36,6 +37,19 @@ const gallery = await Promise.all(
   })),
 );
 const og = await getImage({ src: data.cover, width: 1200, format: 'png' });
+// Previous/next projects for the "More projects" band, each shown by its cover.
+async function toCard(p?: CollectionEntry<'projects'>) {
+  if (!p) return undefined;
+  const img = await getImage({ src: p.data.cover, widths: [400, 800], format: 'webp' });
+  return {
+    slug: p.id,
+    title: p.data.title,
+    type: p.data.type,
+    meta: p.data.stack.slice(0, 2).join(' · '),
+    image: { src: img.src, srcset: img.srcSet.attribute },
+  };
+}
+const [prevCard, nextCard] = await Promise.all([toCard(prev), toCard(next)]);
 const cover = await getImage({ src: data.cover, widths: [640, 1024, 1600], format: 'webp' });
 const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep';
 const bigHeading = 'mt-3 font-display text-5xl font-light leading-[0.95] tracking-tight lg:text-6xl';
@@ -112,24 +126,6 @@ const bigHeading = 'mt-3 font-display text-5xl font-light leading-[0.95] trackin
         </section>
       )
     }
-
-    <nav aria-label="More projects" class="mt-16 grid gap-4 border-t border-ink/10 pt-8 sm:grid-cols-2">
-      {
-        prev ? (
-          <a href={`/projects/${prev.id}/`} class="group rounded-sm p-4 transition-colors hover:bg-mist/50">
-            <span class={label}>← Previous</span>
-            <span class="mt-1 block font-display text-xl">{prev.data.title}</span>
-          </a>
-        ) : <span />
-      }
-      {
-        next && (
-          <a href={`/projects/${next.id}/`} class="group rounded-sm p-4 text-right transition-colors hover:bg-mist/50">
-            <span class={label}>Next →</span>
-            <span class="mt-1 block font-display text-xl">{next.data.title}</span>
-          </a>
-        )
-      }
-    </nav>
   </article>
+  <MoreProjects prev={prevCard} next={nextCard} />
 </BaseLayout>

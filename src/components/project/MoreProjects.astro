@@ -1,0 +1,50 @@
+---
+import FramedShot from '../home/FramedShot.astro';
+
+type Neighbour = {
+  slug: string;
+  title: string;
+  type: 'client' | 'personal';
+  /** Short stack line for the caption, e.g. "Electron · React". */
+  meta: string;
+  image: { src: string; srcset?: string };
+};
+interface Props {
+  prev?: Neighbour;
+  next?: Neighbour;
+}
+const { prev, next } = Astro.props;
+const links = [
+  prev && { project: prev, dir: '← Previous', tilt: '-rotate-[1.5deg]', place: '', tape: '' },
+  next && { project: next, dir: 'Next →', tilt: 'rotate-[1.5deg]', place: 'sm:col-start-2 sm:text-right', tape: 'tape-eucalyptus' },
+].filter((l) => !!l);
+---
+{
+  links.length > 0 && (
+    <nav aria-label="More projects" class="stitch relative bg-eucalyptus px-5 py-24 text-paper sm:px-10 lg:py-28">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-paper">Keep browsing</p>
+        <h2 class="mt-3 mb-12 font-display text-5xl font-light leading-[0.95] tracking-tight lg:text-6xl">More projects</h2>
+        <div class="grid gap-14 sm:grid-cols-2">
+          {links.map(({ project: p, dir, tilt, place, tape }) => (
+            <a href={`/projects/${p.slug}/`} class:list={['group block', place]}>
+              <span class="text-xs font-semibold uppercase tracking-[0.2em]">
+                {dir}<span class="sr-only">: {p.title}</span>
+              </span>
+              <div class:list={['relative mt-5 text-left', tilt]}>
+                <span aria-hidden="true" class:list={['tape -top-3 left-1/2 -ml-12 -rotate-3', tape]} />
+                <FramedShot
+                  image={{ ...p.image, alt: '' }}
+                  sizes="(min-width: 640px) 32rem, 90vw"
+                  type={p.type}
+                  caption={{ title: p.title, meta: p.meta }}
+                  class="transition-shadow group-hover:shadow-[0_24px_40px_-18px_rgb(0_0_0/0.55)]"
+                />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+  )
+}
