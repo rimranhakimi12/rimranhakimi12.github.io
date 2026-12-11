@@ -1,6 +1,6 @@
 // Single source for personal details. Never add a phone number here.
 export const site = {
-  name: 'Raja Imran Hakimi (In development)',
+  name: 'Raja Imran Hakimi',
   monogram: 'RH',
   title: 'Full-stack Developer',
   tagline: 'Front-end focused full-stack developer building bilingual websites and local-first desktop apps.',
