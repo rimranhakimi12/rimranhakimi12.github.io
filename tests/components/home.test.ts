@@ -157,3 +157,10 @@ test('timeline: trail photos stay absolutely placed and the reveal mask scales w
   // non-scaling-stroke on the mask path measures the dash in screen px, so a tall board is never fully revealed.
   expect(board).not.toMatch(/class="trail-draw"[^>]*non-scaling-stroke/);
 });
+
+test('certificates: empty state is a photo-corner slot', async () => {
+  const html = await container.renderToString(Certificates, { props: { items: [] } });
+  expect(html).toMatch(/font-hand[^>]*>\s*saving this spot/);
+  expect(html).toContain("I'm working toward my first certifications.");
+  expect(html).toMatch(/data-corners[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-corners/);
+});
