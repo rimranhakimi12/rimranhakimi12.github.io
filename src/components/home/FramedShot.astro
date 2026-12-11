@@ -1,0 +1,43 @@
+---
+/** A screenshot mounted on a cream mat, with an optional type tag on its top edge and a caption row. */
+interface Props {
+  image: { src: string; srcset?: string; alt: string };
+  sizes: string;
+  type?: 'client' | 'personal';
+  caption?: { title: string; meta: string };
+  class?: string;
+}
+const { image, sizes, type, caption, class: className } = Astro.props;
+---
+<figure class:list={['relative rounded-md bg-postcard p-2 shadow-[0_14px_28px_-14px_rgb(55_53_62/0.45)] ring-1 ring-ink/5', className]}>
+  {
+    type && (
+      <span
+        aria-hidden="true"
+        class:list={[
+          'absolute -top-2.5 left-4 z-[3] rounded-[3px] px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-paper',
+          type === 'client' ? 'bg-rosewood' : 'bg-eucalyptus',
+        ]}
+      >
+        {type === 'client' ? 'Client' : 'Personal'}
+      </span>
+    )
+  }
+  <img
+    src={image.src}
+    srcset={image.srcset}
+    sizes={sizes}
+    alt={image.alt}
+    loading="lazy"
+    decoding="async"
+    class="aspect-[16/10] w-full rounded-[3px] object-cover"
+  />
+  {
+    caption && (
+      <figcaption aria-hidden="true" class="flex items-baseline justify-between gap-3 px-1 pt-2.5 pb-1.5">
+        <span class="font-display text-[0.95rem] font-semibold text-ink">{caption.title}</span>
+        <span class="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-slate">{caption.meta}</span>
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/caveat";
 
 @theme {
   --color-ink: #37353e;
@@ -10,9 +11,12 @@
   --color-mist: #d3dad9;
   --color-paper: #f4f3f1;
   --color-postcard: #fbfaf7;
+  --color-eucalyptus: #4f6660;
+  --color-rosewood: #94585a;
 
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-hand: "Caveat Variable", cursive;
 }
 
 @layer base {
@@ -33,11 +37,17 @@
     outline: 2px solid var(--color-mauve);
     outline-offset: 3px;
   }
-  /* Mauve is too dark to see on ink/slate; use mist there. */
+  /* Mauve is too dark to see on the dark and coloured bands; use mist there.
+     Cream cards sitting on those bands (postcard, envelope) go back to mauve. */
   .bg-ink :focus-visible,
   .bg-slate :focus-visible,
+  .bg-eucalyptus :focus-visible,
+  .bg-rosewood :focus-visible,
   dialog :focus-visible {
     outline-color: var(--color-mist);
+  }
+  .bg-postcard :focus-visible {
+    outline-color: var(--color-mauve);
   }
 }
 
@@ -71,6 +81,36 @@
   width: 7rem;
   height: 2.25rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 36' fill='none' stroke='%2337353e' stroke-opacity='.35' stroke-width='1.5'%3E%3Cpath d='M0 6q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0M0 18q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0M0 30q7-6 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0'/%3E%3C/svg%3E") no-repeat;
+}
+
+/* Stitched seam along the top edge of a band (the element must be position: relative).
+   Light ticks, because dark ones vanish on the deep eucalyptus/rosewood bands. */
+.stitch::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, transparent 0 10px, var(--color-postcard) 10px 12px);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+/* A strip of translucent tape; position it with utilities where it is used. */
+.tape {
+  position: absolute;
+  width: 6rem;
+  height: 1.625rem;
+  background: rgb(211 218 217 / 0.78);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  z-index: 2;
+  pointer-events: none;
+}
+.tape-eucalyptus {
+  background: rgb(79 102 96 / 0.55);
+}
+.tape-rosewood {
+  background: rgb(148 88 90 / 0.5);
 }
 
 /* Hero: project thumbnails drifting upward in a seamless loop. */
