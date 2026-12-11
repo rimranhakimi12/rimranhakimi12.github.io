@@ -71,6 +71,11 @@ test('contact: mailto, copy button, socials, no form', async () => {
   expect(html).toContain('GitHub');
   expect(html).toContain('LinkedIn');
   expect(html).not.toMatch(/<form\b/);
+  expect(html).toMatch(/<section[^>]*id="contact"[^>]*class="[^"]*bg-rosewood|<section[^>]*class="[^"]*bg-rosewood[^"]*"[^>]*id="contact"/);
+  expect(html).toContain('stitch');
+  expect(html).toMatch(/font-hand[^>]*>\s*write to me at/);
+  expect(html).toMatch(/data-envelope[^>]*bg-postcard|bg-postcard[^>]*data-envelope/);
+  expect(html).toMatch(/data-copy-status[^>]*aria-live="polite"|aria-live="polite"[^>]*data-copy-status/);
 });
 
 test('about: postcard with bio, decorative stamp and postmark, link to the personal page', async () => {
