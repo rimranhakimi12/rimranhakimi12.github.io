@@ -14,7 +14,7 @@ beforeAll(async () => {
 
 const timeline = [
   { kind: 'education', org: 'Uni', title: 'BSc', start: new Date('2021-09-01'), end: new Date('2025-06-30'), bullets: [] },
-  { kind: 'part-time', org: 'Studio', title: 'Web Dev', start: new Date('2025-02-01'), bullets: ['Did things'] },
+  { kind: 'freelance', org: 'Studio', title: 'Web Dev', start: new Date('2025-02-01'), bullets: ['Did things'] },
   { kind: 'internship', org: 'Tech', title: 'Intern', start: new Date('2024-06-01'), end: new Date('2024-09-30'), bullets: [] },
 ] as const;
 
@@ -32,7 +32,8 @@ test('timeline: newest first, Present for ongoing, kind labels', async () => {
   const order = ['Web Dev', 'Intern', 'BSc'].map((t) => html.indexOf(t));
   expect(order).toEqual([...order].sort((a, b) => a - b));
   expect(html).toContain('Feb 2025 – Present');
-  for (const label of ['Education', 'Internship', 'Part-time']) expect(html).toContain(label);
+  expect(html).toContain('2021 – 2025'); // education shows years only
+  for (const label of ['Education', 'Internship', 'Freelance']) expect(html).toContain(label);
 });
 
 test('certificates: verify links name the certificate', async () => {
