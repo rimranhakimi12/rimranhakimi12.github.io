@@ -234,6 +234,21 @@ html:has(dialog[open]) {
   }
 }
 
+/* Case-study write-up: a calmer, left-aligned reading column. Scoped to project pages, so
+   the About intro (which also uses .case-body) keeps the shared rules above. */
+.case-study .case-body {
+  & h2 {
+    @apply mt-14 mb-4 font-display text-4xl font-light tracking-tight;
+  }
+  & p,
+  & ul {
+    @apply text-left text-[1.0625rem] leading-[1.75];
+  }
+  & code {
+    @apply rounded-sm bg-ink/5 px-1.5 py-0.5 text-[0.9em];
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -5,9 +5,11 @@ interface Props {
   sizes: string;
   type?: 'client' | 'personal';
   caption?: { title: string; meta: string };
+  /** 'eager' for an above-the-fold image (e.g. a case-study cover). */
+  loading?: 'lazy' | 'eager';
   class?: string;
 }
-const { image, sizes, type, caption, class: className } = Astro.props;
+const { image, sizes, type, caption, loading = 'lazy', class: className } = Astro.props;
 ---
 <figure class:list={['relative rounded-md bg-postcard p-2 shadow-[0_14px_28px_-14px_rgb(55_53_62/0.45)] ring-1 ring-ink/5', className]}>
   {
@@ -28,7 +30,7 @@ const { image, sizes, type, caption, class: className } = Astro.props;
     srcset={image.srcset}
     sizes={sizes}
     alt={image.alt}
-    loading="lazy"
+    loading={loading}
     decoding="async"
     class="aspect-[16/10] w-full rounded-[3px] object-cover"
   />

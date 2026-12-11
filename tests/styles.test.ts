@@ -24,3 +24,8 @@ test('focused elements are not hidden under the mobile sticky header', () => {
   expect(css).toMatch(/html\s*\{[^}]*scroll-padding-top: 4rem/);
   expect(css).toMatch(/@media \(min-width: 64rem\)\s*\{\s*html\s*\{\s*scroll-padding-top: 0/);
 });
+
+test('case-study write-up rules are scoped; the shared case-body stays justified for the About intro', () => {
+  expect(css).toMatch(/\.case-study \.case-body/);
+  expect(css).toMatch(/\.case-body\s*\{[\s\S]*?& p\s*\{[^}]*text-justify/);
+});

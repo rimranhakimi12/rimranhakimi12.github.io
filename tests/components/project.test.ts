@@ -39,3 +39,12 @@ test('facts block is a description list with human status', async () => {
   for (const term of ['Role', 'Period', 'Status', 'Stack']) expect(html).toMatch(new RegExp(`<dt[^>]*>${term}</dt>`));
   expect(html).toContain('In development');
 });
+
+test('facts block is a ticket stub, stack last', async () => {
+  const html = await container.renderToString(FactsBlock, {
+    props: { role: 'Dev', period: 'Jan 2025 – Present', status: 'live', stack: ['A', 'B'] },
+  });
+  expect(html).toMatch(/<dl[^>]*class="[^"]*\bticket\b/);
+  expect(html.indexOf('>Stack<')).toBeGreaterThan(html.indexOf('>Status<'));
+  expect(html).toContain('A · B');
+});

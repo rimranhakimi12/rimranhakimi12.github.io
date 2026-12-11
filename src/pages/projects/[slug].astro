@@ -1,5 +1,6 @@
 ---
 import { getImage, Image } from 'astro:assets';
+import FramedShot from '../../components/home/FramedShot.astro';
 import { render, type CollectionEntry } from 'astro:content';
 import Lightbox from '../../components/islands/Lightbox';
 import FactsBlock from '../../components/project/FactsBlock.astro';
@@ -35,10 +36,11 @@ const gallery = await Promise.all(
   })),
 );
 const og = await getImage({ src: data.cover, width: 1200, format: 'png' });
+const cover = await getImage({ src: data.cover, widths: [640, 1024, 1600], format: 'webp' });
 const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep';
 ---
 <BaseLayout title={data.title} description={data.subtitle} ogImage={og.src} navPrefix="/">
-  <article class="mx-auto max-w-5xl px-5 py-12 sm:px-10 lg:py-16">
+  <article class="case-study mx-auto max-w-6xl px-5 py-12 sm:px-10 lg:py-16">
     <nav aria-label="Breadcrumb" class="mb-8 text-xs uppercase tracking-[0.18em] text-slate">
       <ol class="flex flex-wrap gap-2">
         <li><a href="/" class="hover:text-ink hover:underline">Home</a><span aria-hidden="true" class="ml-2">/</span></li>
@@ -49,11 +51,11 @@ const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep
 
     <header>
       <p class={label}>{data.type === 'client' ? 'Client project' : 'Personal project'}</p>
-      <h1 class="mt-3 font-display text-4xl leading-tight text-ink sm:text-5xl">{data.title}</h1>
-      <p class="mt-3 text-lg text-slate">{data.subtitle}</p>
+      <h1 class="mt-4 font-display text-5xl font-light leading-[0.95] tracking-[-0.03em] text-ink sm:text-6xl lg:text-[clamp(4.5rem,6.8vw,6.5rem)]">{data.title}</h1>
+      <p class="mt-5 max-w-3xl text-xl leading-relaxed text-slate">{data.subtitle}</p>
     </header>
 
-    <div class="mt-8 space-y-6">
+    <div class="mt-9 flex flex-wrap items-center gap-6">
       <FactsBlock
         role={data.role}
         period={formatPeriod(data.period.start, data.period.end)}
@@ -63,16 +65,17 @@ const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep
       <ProjectLinks live={data.links.live} source={data.links.source} type={data.type} />
     </div>
 
-    <Image
-      src={data.cover}
-      alt={data.coverAlt}
-      widths={[640, 1024, 1600]}
-      sizes="(min-width: 1024px) 60rem, 100vw"
-      loading="eager"
-      class="mt-10 aspect-[16/10] w-full rounded-sm object-cover shadow-sm"
-    />
+    <div class="relative mt-14 -rotate-[0.5deg]">
+      <span aria-hidden="true" class:list={['tape -top-3 right-[16%] rotate-[5deg]', data.type === 'client' ? 'tape-rosewood' : 'tape-eucalyptus']} />
+      <FramedShot
+        image={{ src: cover.src, srcset: cover.srcSet.attribute, alt: data.coverAlt }}
+        sizes="(min-width: 1024px) 64rem, 100vw"
+        type={data.type}
+        loading="eager"
+      />
+    </div>
 
-    <div class="case-body mt-12">
+    <div class="case-body mx-auto mt-16 max-w-3xl">
       <Content />
     </div>
 
