@@ -12,6 +12,8 @@ const { items } = Astro.props;
 // in a 100 x (rows*100) box stretched over the list. Vertical handles make each
 // leg leave and arrive straight down, so it weaves between rows, not across text.
 const rows = items.length;
+// Tape colour per row, for variety only.
+const tapes = ['', 'tape-rosewood', 'tape-eucalyptus'];
 const stops = items.map((_, i) => [i % 2 ? 75 : 25, i * 100 + 50] as const);
 const trail = [[50, 0] as const, ...stops, [50, rows * 100] as const]
   .map(([x, y], i, all) => {
@@ -25,7 +27,7 @@ const trail = [[50, 0] as const, ...stops, [50, rows * 100] as const]
 {
   items.length > 0 && (
     // Clip the shuffle swing at the viewport edge so it never adds a horizontal scrollbar.
-    <Section id="hobbies" label="Off the clock" heading="Things I enjoy" class="overflow-x-clip">
+    <Section id="hobbies" label="Off the clock" heading="Things I enjoy" head="editorial" class="overflow-x-clip">
       <div class="trail relative">
       {/* Desktop only: on one column the rows stack and there is nothing to weave between. */}
       {rows > 1 && (
@@ -37,7 +39,9 @@ const trail = [[50, 0] as const, ...stops, [50, rows * 100] as const]
           class="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible md:block"
         >
           <mask id="hobby-trail-reveal" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height={rows * 100 + 20}>
-            <path class="trail-draw trail-draw-follow" d={trail} pathLength="1" fill="none" stroke="white" stroke-width="14" vector-effect="non-scaling-stroke" />
+            {/* No non-scaling-stroke here: it would measure the dash in screen pixels while pathLength is in
+                user units, so a list stretched taller than the viewBox would never be fully revealed. */}
+            <path class="trail-draw trail-draw-follow" d={trail} pathLength="1" fill="none" stroke="white" stroke-width="14" />
           </mask>
           <path
             d={trail}
@@ -57,6 +61,7 @@ const trail = [[50, 0] as const, ...stops, [50, rows * 100] as const]
           <li class="relative grid items-center gap-8 md:grid-cols-2 md:gap-12">
             {h.photos.length > 0 && (
               <div class:list={['relative mx-3 my-4', i % 2 && 'md:order-2']}>
+                <span aria-hidden="true" class:list={['tape -top-3 left-1/2 z-[5] -ml-12 -rotate-[4deg]', tapes[i % tapes.length]]} />
                 {/* Polaroids stacked in one grid cell; data-pos 0 is on top. DOM order never changes, so screen readers read every photo once. */}
                 <div data-stack class="photo-stack" style={`--tilt: ${i % 2 ? 2 : -2}deg`}>
                   {h.photos.map((p, pos) => (
@@ -72,7 +77,7 @@ const trail = [[50, 0] as const, ...stops, [50, rows * 100] as const]
                     aria-label={`Show next ${h.title} photo`}
                     class="absolute inset-0 z-10 cursor-pointer rounded-sm"
                   >
-                    <span aria-hidden="true" class="absolute right-4 bottom-2.5 text-xs tracking-[0.15em] text-slate">
+                    <span aria-hidden="true" class="absolute right-4 bottom-1.5 font-hand text-[1.375rem] leading-none text-slate">
                       <span data-stack-count>1</span> / {h.photos.length} ⟳
                     </span>
                   </button>

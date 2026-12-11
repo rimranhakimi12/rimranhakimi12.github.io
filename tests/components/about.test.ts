@@ -101,3 +101,19 @@ test('about page: large greeting, decorative aside, thanks on a stitched rosewoo
   expect(thanks).toContain('bg-rosewood');
   expect(thanks).toContain('stitch');
 });
+
+test('hobbies: editorial head, taped stacks, handwritten counter, trail mask scales with the list', async () => {
+  const html = await container.renderToString(Hobbies, {
+    props: {
+      items: [
+        { title: 'Guitar', text: 'Strum', photos: [{ src: guitar, alt: 'Solo' }] },
+        { title: 'Manga', text: 'Read', photos: [{ src: guitar, alt: 'One' }, { src: guitar, alt: 'Two' }] },
+      ],
+    },
+  });
+  expect(html).toContain('data-head-rule');
+  expect(html.match(/class="[^"]*\btape\b[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="[^"]*\btape\b/g)).toHaveLength(2);
+  expect(html).toMatch(/font-hand[^>]*>[\s\S]*data-stack-count/);
+  expect(html).not.toMatch(/class="trail-draw[^"]*"[^>]*non-scaling-stroke/);
+  expect(html.match(/data-stack-next/g)).toHaveLength(1); // single-photo hobby has no shuffle
+});
