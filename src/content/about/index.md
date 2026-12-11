@@ -49,10 +49,10 @@ favourites:
   - { title: Placeholder 5, kind: Manga, image: ./fav-5.jpg }
   - { title: Placeholder 6, kind: Game, image: ./fav-6.jpg }
 stats:
-  - { value: "+00", label: Anime watched }
-  - { value: "+00", label: Manga read }
-  - { value: "+00", label: Songs learned }
-  - { value: "+00", label: PCs built }
+  - { value: "+79", label: Anime watched }
+  - { value: "+60", label: Manga read }
+  - { value: "+31", label: Songs learned }
+  - { value: "+3", label: PCs built }
 ---
 
 Outside of code, I'm a pretty easygoing person. This is the corner of the site where I talk about everything else I enjoy: music, climbing walls, manga, and the occasional late-night gaming session.
