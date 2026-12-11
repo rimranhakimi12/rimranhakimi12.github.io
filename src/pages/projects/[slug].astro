@@ -38,6 +38,7 @@ const gallery = await Promise.all(
 const og = await getImage({ src: data.cover, width: 1200, format: 'png' });
 const cover = await getImage({ src: data.cover, widths: [640, 1024, 1600], format: 'webp' });
 const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep';
+const bigHeading = 'mt-3 font-display text-5xl font-light leading-[0.95] tracking-tight lg:text-6xl';
 ---
 <BaseLayout title={data.title} description={data.subtitle} ogImage={og.src} navPrefix="/">
   <article class="case-study mx-auto max-w-6xl px-5 py-12 sm:px-10 lg:py-16">
@@ -81,8 +82,14 @@ const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep
 
     {
       gallery.length > 0 && (
-        <section aria-labelledby="gallery-heading" class="mt-14">
-          <h2 id="gallery-heading" class="mb-6 font-display text-2xl">Screenshots</h2>
+        <section aria-labelledby="gallery-heading" class="mt-24">
+          <div class="mb-12 flex items-end gap-6">
+            <div>
+              <p class={label}>Gallery</p>
+              <h2 id="gallery-heading" class={bigHeading}>Screenshots</h2>
+            </div>
+            <div aria-hidden="true" class="mb-2.5 h-px flex-1 bg-ink/20"></div>
+          </div>
           <Lightbox client:visible images={gallery} />
         </section>
       )
@@ -90,9 +97,18 @@ const label = 'text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep
 
     {
       data.architecture && (
-        <section aria-labelledby="architecture-heading" class="mt-14">
-          <h2 id="architecture-heading" class="mb-6 font-display text-2xl">Architecture</h2>
-          <Image src={data.architecture} alt={`Architecture diagram for ${data.title}`} widths={[640, 1024, 1600]} sizes="(min-width: 1024px) 60rem, 100vw" class="w-full rounded-sm ring-1 ring-ink/10" />
+        <section aria-labelledby="architecture-heading" class="mt-24">
+          <div class="mb-12 flex items-end gap-6">
+            <div>
+              <p class={label}>How it fits together</p>
+              <h2 id="architecture-heading" class={bigHeading}>Architecture</h2>
+            </div>
+            <div aria-hidden="true" class="mb-2.5 h-px flex-1 bg-ink/20"></div>
+          </div>
+          {/* Diagrams stay straight: no tilt, just the cream mat. */}
+          <div class="bg-postcard p-3 shadow-[0_14px_26px_-14px_rgb(55_53_62/0.45)] ring-1 ring-ink/5">
+            <Image src={data.architecture} alt={`Architecture diagram for ${data.title}`} widths={[640, 1024, 1600]} sizes="(min-width: 1024px) 64rem, 100vw" class="w-full" />
+          </div>
         </section>
       )
     }

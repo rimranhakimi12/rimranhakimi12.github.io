@@ -79,3 +79,11 @@ test('wheel zooms the preview up to 4x; switching image resets zoom', async () =
   await user.click(screen.getByRole('button', { name: 'Next image', hidden: true }));
   expect(screen.getByText('Scroll to zoom')).toBeTruthy();
 });
+
+test('thumbnails sit on cream mats with handwritten captions only when captioned', () => {
+  const { container } = render(<Lightbox images={[images[0], { ...images[1], caption: undefined }]} />);
+  const buttons = container.querySelectorAll('ul button');
+  expect(buttons[0].className).toMatch(/bg-postcard/);
+  expect(buttons[0].querySelector('.font-hand')?.textContent).toBe('Caption 1');
+  expect(buttons[1].querySelector('.font-hand')).toBeNull();
+});

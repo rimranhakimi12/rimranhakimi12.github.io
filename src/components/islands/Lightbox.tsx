@@ -114,22 +114,25 @@ export default function Lightbox({ images }: { images: LightboxImage[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {/* Thumbnails as prints on cream mats, alternately tilted, captions handwritten. */}
+      <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 md:gap-8">
         {images.map((img, i) => (
-          <li key={img.full}>
+          <li key={img.full} className={i % 2 ? 'rotate-1 md:translate-y-2' : '-rotate-1'}>
             <button
               type="button"
               onClick={(e) => open(i, e.currentTarget)}
-              className="group block w-full overflow-hidden rounded-sm ring-1 ring-ink/10"
+              className="group block w-full bg-postcard p-2 pb-1.5 shadow-[0_14px_26px_-14px_rgb(55_53_62/0.45)] ring-1 ring-ink/5"
             >
-              <img
-                src={img.thumb}
-                alt={img.alt}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-              />
-              {img.caption && <span className="block bg-white px-3 py-2 text-left text-xs text-slate">{img.caption}</span>}
+              <span className="block overflow-hidden">
+                <img
+                  src={img.thumb}
+                  alt={img.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                />
+              </span>
+              {img.caption && <span className="block pt-1 text-center font-hand text-[1.375rem] leading-tight text-slate">{img.caption}</span>}
             </button>
           </li>
         ))}
