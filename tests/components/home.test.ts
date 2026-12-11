@@ -80,7 +80,9 @@ test('about: postcard with bio, decorative stamp and postmark, link to the perso
   expect(card).toMatch(/<div[^>]*aria-hidden="true"[^>]*data-postmark[\s\S]*Kuala Lumpur[\s\S]*\d{4}/);
   expect(card).toMatch(/<div[^>]*aria-hidden="true"[^>]*data-stamp/);
   expect(card).toMatch(/<a[^>]*href="\/about\/"[^>]*>[\s\S]*More about me/);
-  expect(html).toMatch(/<section[^>]*class="[^"]*bg-mist/);
+  expect(html).toMatch(/<section[^>]*class="[^"]*bg-eucalyptus[^"]*stitch|<section[^>]*class="[^"]*stitch[^"]*bg-eucalyptus/);
+  expect(card).toMatch(/<p[^>]*font-hand[^>]*>\s*whoever's reading this/);
+  expect(card).toMatch(/<article[^>]*bg-postcard/);
 });
 
 test('section ids match the nav anchors', async () => {
