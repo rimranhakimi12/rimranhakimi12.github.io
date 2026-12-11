@@ -1,10 +1,8 @@
-- id: cert-a
-  name: Placeholder Cloud Practitioner
-  issuer: Placeholder Issuer
-  date: 2025-03-01
-  verifyUrl: https://example.com/verify/a
-- id: cert-b
-  name: Placeholder Front-end Certificate
-  issuer: Placeholder Academy
-  date: 2024-11-01
-  verifyUrl: https://example.com/verify/b
+# Add certificates as list items, e.g.:
+# - id: az-900
+#   name: Microsoft Certified: Azure Fundamentals
+#   issuer: Microsoft
+#   date: 2027-01-01
+#   verifyUrl: https://learn.microsoft.com/...
+# While the list is empty, the home page shows a "Coming soon" card.
+[]

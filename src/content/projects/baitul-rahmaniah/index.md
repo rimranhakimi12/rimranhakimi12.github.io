@@ -3,7 +3,7 @@ title: Baitul Rahmaniah
 subtitle: A bilingual website and CMS that lets a Malaysian children's home publish its own news.
 type: client
 role: Full-stack developer
-period: { start: 2026-10-13 }
+period: { start: 2026-09-01 }
 status: in-development
 stack: [Next.js, TypeScript, Strapi, PostgreSQL, Tailwind CSS]
 cover: ./cover.png

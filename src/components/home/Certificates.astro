@@ -8,24 +8,31 @@ const items = [...Astro.props.items].sort((a, b) => b.date.getTime() - a.date.ge
 const monthYear = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 ---
 <Section id="certificates" label="Credentials" heading="Certificates">
-  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {
-      items.map((c) => (
-        <li class="flex flex-col rounded-sm bg-white p-6 shadow-sm ring-1 ring-ink/5">
-          <h3 class="font-display text-xl">{c.name}</h3>
-          <p class="mt-1 text-sm text-slate">
-            {c.issuer} <span aria-hidden="true">·</span> <time datetime={c.date.toISOString().slice(0, 10)}>{monthYear.format(c.date)}</time>
-          </p>
-          <a
-            href={c.verifyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-auto pt-5 text-xs font-semibold uppercase tracking-[0.18em] text-mauve-deep underline-offset-4 hover:underline"
-          >
-            Verify<span class="sr-only"> {c.name} (opens in a new tab)</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    items.length === 0 ? (
+      <div class="rounded-sm border border-dashed border-ink/20 p-8 text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-mauve-deep">Coming soon</p>
+        <p class="mt-3 text-slate">I'm working toward my first certifications. They'll show up here once I've earned them.</p>
+      </div>
+    ) : (
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((c) => (
+          <li class="flex flex-col rounded-sm bg-white p-6 shadow-sm ring-1 ring-ink/5">
+            <h3 class="font-display text-xl">{c.name}</h3>
+            <p class="mt-1 text-sm text-slate">
+              {c.issuer} <span aria-hidden="true">·</span> <time datetime={c.date.toISOString().slice(0, 10)}>{monthYear.format(c.date)}</time>
+            </p>
+            <a
+              href={c.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-auto pt-5 text-xs font-semibold uppercase tracking-[0.18em] text-mauve-deep underline-offset-4 hover:underline"
+            >
+              Verify<span class="sr-only"> {c.name} (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
 </Section>

@@ -13,7 +13,7 @@ gallery:
   - { src: ./shot-2.png, alt: Image-region Hot Spot question with clickable areas on a screenshot, caption: Image regions }
   - { src: ./shot-3.png, alt: Results review marking correct and incorrect answers with text labels, caption: Review }
   - { src: ./shot-4.png, alt: Question bank list with filters, sorting and an import notification, caption: Question bank }
-architecture: ./architecture.png
+# architecture: ./architecture.png
 ---
 
 ## Overview
