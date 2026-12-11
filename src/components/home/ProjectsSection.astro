@@ -1,25 +1,32 @@
 ---
 import { getImage } from 'astro:assets';
-import ProjectCarousel from '../islands/ProjectCarousel';
-import type { CardData } from '../islands/ProjectCard';
 import { getPublishedProjects } from '../../lib/projects';
+import ProjectSpread, { type SpreadData } from './ProjectSpread.astro';
 import Section from './Section.astro';
 
 const projects = await getPublishedProjects();
-const cards: CardData[] = await Promise.all(
+const spreads: SpreadData[] = await Promise.all(
   projects.map(async ({ id, data }) => {
-    const img = await getImage({ src: data.cover, widths: [480, 800, 1200], format: 'webp' });
+    const cover = await getImage({ src: data.cover, widths: [480, 800, 1200], format: 'webp' });
+    const shot = data.gallery[0];
+    const behind = shot ? await getImage({ src: shot.src, widths: [480, 960], format: 'webp' }) : undefined;
     return {
       slug: id,
       title: data.title,
       subtitle: data.subtitle,
       type: data.type,
+      role: data.role,
+      period: data.period,
+      status: data.status,
       stack: data.stack,
-      cover: { src: img.src, srcset: img.srcSet.attribute, alt: data.coverAlt },
+      cover: { src: cover.src, srcset: cover.srcSet.attribute, alt: data.coverAlt },
+      behind: behind && { src: behind.src, srcset: behind.srcSet.attribute },
     };
   }),
 );
 ---
-<Section id="projects" label="Selected work" heading="Projects">
-  <ProjectCarousel client:visible projects={cards} />
+<Section id="projects" label="Selected work" heading="Projects" head="editorial">
+  <div class="space-y-24 lg:space-y-32">
+    {spreads.map((project, i) => <ProjectSpread project={project} flip={i % 2 === 1} />)}
+  </div>
 </Section>

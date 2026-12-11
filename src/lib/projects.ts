@@ -23,3 +23,9 @@ export async function getPublishedProjects(): Promise<CollectionEntry<'projects'
 export function getAdjacent<T>(list: T[], index: number): { prev?: T; next?: T } {
   return { prev: list[index - 1], next: list[index + 1] };
 }
+
+const statusLabels = { live: 'Live', 'in-development': 'In development', completed: 'Completed' } as const;
+
+export function statusLabel(status: keyof typeof statusLabels): string {
+  return statusLabels[status];
+}

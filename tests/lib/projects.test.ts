@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { excludeDrafts, getAdjacent, sortProjects } from '../../src/lib/projects';
+import { excludeDrafts, getAdjacent, sortProjects, statusLabel } from '../../src/lib/projects';
 
 const p = (id: string, start: string, extra: Record<string, unknown> = {}) => ({
   id,
@@ -24,4 +24,10 @@ test('excludeDrafts drops draft entries', () => {
 test('getAdjacent does not wrap', () => {
   expect(getAdjacent(['a', 'b', 'c'], 0)).toEqual({ prev: undefined, next: 'b' });
   expect(getAdjacent(['a', 'b', 'c'], 2)).toEqual({ prev: 'b', next: undefined });
+});
+
+test('status labels', () => {
+  expect(statusLabel('live')).toBe('Live');
+  expect(statusLabel('in-development')).toBe('In development');
+  expect(statusLabel('completed')).toBe('Completed');
 });

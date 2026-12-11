@@ -1,0 +1,90 @@
+---
+import { formatProjectPeriod } from '../../lib/format';
+import { statusLabel } from '../../lib/projects';
+import FramedShot from './FramedShot.astro';
+
+export type SpreadData = {
+  slug: string;
+  title: string;
+  subtitle: string;
+  type: 'client' | 'personal';
+  role: string;
+  period: { start: Date; end?: Date };
+  status: 'live' | 'in-development' | 'completed';
+  stack: string[];
+  cover: { src: string; srcset?: string; alt: string };
+  /** A second screenshot tucked behind the cover; omitted when the project has no gallery. */
+  behind?: { src: string; srcset?: string };
+};
+
+interface Props {
+  project: SpreadData;
+  /** Image on the right instead of the left. */
+  flip?: boolean;
+}
+const { project: p, flip = false } = Astro.props;
+const period = formatProjectPeriod(p.period.start, p.period.end);
+const facts = [
+  ['Role', p.role],
+  [period.label, period.value],
+  ['Status', statusLabel(p.status)],
+] as const;
+---
+<article class:list={['group relative grid items-center gap-10 lg:gap-16', flip ? 'lg:grid-cols-[1fr_1.35fr]' : 'lg:grid-cols-[1.35fr_1fr]']}>
+  <div class:list={['relative', flip ? 'lg:order-2 lg:pl-10' : 'lg:pr-10', p.behind && 'pb-10']}>
+    {
+      p.behind && (
+        <div
+          aria-hidden="true"
+          class:list={[
+            'absolute bottom-0 w-[58%] bg-postcard p-2 shadow-[0_12px_24px_-12px_rgb(55_53_62/0.45)]',
+            flip ? 'left-0 -rotate-[4deg]' : 'right-0 rotate-[4deg]',
+          ]}
+        >
+          <img src={p.behind.src} srcset={p.behind.srcset} sizes="(min-width: 1024px) 24rem, 55vw" alt="" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover" />
+        </div>
+      )
+    }
+    <div class:list={['relative', flip ? 'rotate-1' : '-rotate-1']}>
+      <span aria-hidden="true" class:list={['tape -top-3 right-[22%] rotate-[5deg]', p.type === 'client' ? 'tape-rosewood' : flip ? 'tape-eucalyptus' : '']}></span>
+      <FramedShot image={p.cover} sizes="(min-width: 1024px) 40rem, 90vw" type={p.type} />
+    </div>
+  </div>
+
+  <div>
+    <h3 class="font-display text-4xl leading-[1.02] tracking-tight text-ink lg:text-5xl">
+      {/* The ::after overlay makes the whole spread clickable with a single link. */}
+      <a href={`/projects/${p.slug}/`} class="after:absolute after:inset-0 after:content-[''] hover:text-mauve-deep">{p.title}</a>
+    </h3>
+    <p class="mt-4 max-w-md text-lg leading-relaxed text-slate">{p.subtitle}</p>
+    <dl class="ticket relative mt-7 flex w-fit max-w-full flex-wrap gap-x-7 gap-y-3 border border-ink/10 bg-postcard py-4 pr-6 pl-8">
+      {
+        facts.map(([label, value]) => (
+          <div>
+            <dt class="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-mauve-deep">{label}</dt>
+            <dd class="text-sm text-ink">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-4 text-sm tracking-wide text-slate">{p.stack.join(' · ')}</p>
+    <p aria-hidden="true" class="mt-7 inline-block border-b border-mauve pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-mauve-deep">
+      Read the case study <span class="inline-block transition-transform group-hover:translate-x-1">→</span>
+    </p>
+  </div>
+</article>
+
+<style>
+  /* Ticket stub: a notch punched in the left edge and a dashed tear line. */
+  .ticket {
+    mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
+  }
+  .ticket::before {
+    content: '';
+    position: absolute;
+    left: 0.9rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    border-left: 1.5px dashed rgb(55 53 62 / 0.25);
+  }
+</style>
