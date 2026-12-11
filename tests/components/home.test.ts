@@ -18,13 +18,34 @@ const timeline = [
   { kind: 'internship', org: 'Tech', title: 'Intern', start: new Date('2024-06-01'), end: new Date('2024-09-30'), bullets: [] },
 ] as const;
 
-test('hero: h1 with name, two CTAs, no image, decorative monogram', async () => {
+const card = (n: number, type: 'client' | 'personal' = 'personal') => ({
+  slug: `p${n}`, title: `Project ${n}`, type, meta: 'React · Electron', image: { src: `/c${n}.webp`, srcset: `/c${n}.webp 400w` },
+});
+
+test('hero: h1 is the name, two CTAs, monogram when there are no projects', async () => {
   const html = await container.renderToString(Hero);
-  expect(html).toMatch(/<h1[^>]*>[\s\S]*Raja Imran Hakimi[\s\S]*<\/h1>/);
+  const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+  expect(h1.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).toBe('Raja Imran Hakimi');
   expect(html).toMatch(/<a[^>]*href="#projects"[^>]*>[\s\S]*View projects/);
   expect(html).toMatch(/<a[^>]*href="#contact"[^>]*>[\s\S]*Get in touch/);
   expect(html).not.toMatch(/<img\b/);
   expect(html).toMatch(/data-monogram[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-monogram/);
+});
+
+test('hero: first three projects as static links, no motion controls', async () => {
+  const html = await container.renderToString(Hero, { props: { cards: [card(1), card(2, 'client'), card(3), card(4)] } });
+  for (const n of [1, 2, 3]) expect(html).toMatch(new RegExp(`<a[^>]*href="/projects/p${n}/"`));
+  expect(html).not.toContain('/projects/p4/');
+  expect(html).toContain('Client');
+  expect(html).toMatch(/a few things I've built/);
+  expect(html).not.toContain('data-hero-pause');
+  expect(html).not.toContain('data-hero-loop');
+  expect(html).not.toContain('data-monogram');
+});
+
+test('hero: shows only what exists when there are fewer than three projects', async () => {
+  const html = await container.renderToString(Hero, { props: { cards: [card(1)] } });
+  expect(html.match(/href="\/projects\//g)).toHaveLength(1);
 });
 
 test('timeline: newest first, Present for ongoing, kind labels', async () => {
@@ -97,16 +118,4 @@ test('timeline: trail artwork with photos only when photos exist', async () => {
   const without = await container.renderToString(Timeline, { props: { entries: timeline } });
   expect(without).not.toContain('data-trail');
   expect(without).not.toMatch(/<img\b/);
-});
-
-test('hero: thumbnails loop seamlessly, decorative, with a pause button', async () => {
-  const thumbs = [1, 2, 3].map((n) => ({ src: `/t${n}.webp`, srcset: `/t${n}.webp 400w` }));
-  const html = await container.renderToString(Hero, { props: { thumbs } });
-  const loop = html.match(/<div[^>]*data-hero-loop[\s\S]*?<\/ul>\s*<\/div>/)?.[0] ?? '';
-  expect(loop).toMatch(/aria-hidden="true"/);
-  // Each thumbnail appears twice so the loop has no visible seam.
-  for (let n = 1; n <= 3; n++) expect(loop.match(new RegExp(`/t${n}\.webp"`, 'g'))).toHaveLength(2);
-  expect(loop).not.toMatch(/<a\b/);
-  expect(html).toMatch(/<button[^>]*data-hero-pause[^>]*aria-pressed="false"/);
-  expect(html).not.toContain('data-monogram');
 });

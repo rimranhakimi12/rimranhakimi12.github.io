@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import About from '../components/home/About.astro';
 import Certificates from '../components/home/Certificates.astro';
 import Contact from '../components/home/Contact.astro';
-import Hero from '../components/home/Hero.astro';
+import Hero, { type HeroCard } from '../components/home/Hero.astro';
 import ProjectsSection from '../components/home/ProjectsSection.astro';
 import Skills from '../components/home/Skills.astro';
 import Timeline from '../components/home/Timeline.astro';
@@ -31,16 +31,22 @@ const timelinePhotos = await Promise.all(
     }),
 );
 
-// Published project covers drift through the hero.
-const heroThumbs = await Promise.all(
-  (await getPublishedProjects()).map(async ({ data }) => {
+// The first three published projects are taped beside the name in the hero.
+const heroCards: HeroCard[] = await Promise.all(
+  (await getPublishedProjects()).slice(0, 3).map(async ({ id, data }) => {
     const img = await getImage({ src: data.cover, widths: [400, 800], format: 'webp' });
-    return { src: img.src, srcset: img.srcSet.attribute };
+    return {
+      slug: id,
+      title: data.title,
+      type: data.type,
+      meta: data.stack.slice(0, 2).join(' · '),
+      image: { src: img.src, srcset: img.srcSet.attribute },
+    };
   }),
 );
 ---
 <BaseLayout title={site.name} description={site.description}>
-  <Hero thumbs={heroThumbs} />
+  <Hero cards={heroCards} />
   <About />
   <ProjectsSection />
   <Skills groups={skills} />

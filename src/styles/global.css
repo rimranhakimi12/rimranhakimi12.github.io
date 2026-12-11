@@ -113,24 +113,6 @@
   background: rgb(148 88 90 / 0.5);
 }
 
-/* Hero: project thumbnails drifting upward in a seamless loop. */
-.hero-loop {
-  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .hero-loop-track {
-    animation: hero-loop 40s linear infinite;
-  }
-  .hero-loop[data-paused] .hero-loop-track {
-    animation-play-state: paused;
-  }
-}
-@keyframes hero-loop {
-  to {
-    transform: translateY(-50%);
-  }
-}
-
 /* About page: stacked polaroids. data-pos 0 is the top card; --tilt alternates per hobby. */
 .photo-stack {
   display: grid;

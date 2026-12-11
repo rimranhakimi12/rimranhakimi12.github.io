@@ -1,22 +1,47 @@
 ---
 import { site } from '../../site';
+import FramedShot from './FramedShot.astro';
+
+export type HeroCard = {
+  slug: string;
+  title: string;
+  type: 'client' | 'personal';
+  /** Short stack line for the caption, e.g. "Electron · React". */
+  meta: string;
+  image: { src: string; srcset?: string };
+};
 
 interface Props {
-  /** Project thumbnails for the decorative loop; without them the monogram shows. */
-  thumbs?: { src: string; srcset?: string }[];
+  /** Projects taped beside the name (first three are used); without any, the monogram shows. */
+  cards?: HeroCard[];
 }
-const { thumbs = [] } = Astro.props;
+const cards = (Astro.props.cards ?? []).slice(0, 3);
+
+// The name breaks before the surname on the page; the heading text is still the full name.
+const split = site.name.lastIndexOf(' ');
+const [firstNames, surname] = [site.name.slice(0, split), site.name.slice(split + 1)];
+
+// Desktop placement of each taped card (overlapping, slightly rotated).
+const spots = [
+  'xl:absolute xl:top-6 xl:right-0 xl:rotate-[4deg]',
+  'xl:absolute xl:top-44 xl:left-0 xl:-rotate-[5deg] xl:z-10',
+  'xl:absolute xl:top-[21rem] xl:right-6 xl:rotate-2 xl:z-20',
+];
+const mobileTilt = ['-rotate-1', 'rotate-1', '-rotate-1'];
+const tapeSpot = ['right-10 rotate-[8deg]', 'left-20 -rotate-6', 'right-16 rotate-[4deg]'];
 ---
-<header class="relative overflow-hidden bg-paper px-5 py-20 sm:px-10 lg:flex lg:min-h-[min(88vh,52rem)] lg:items-center lg:py-0">
-  <div class="mx-auto grid w-full max-w-5xl items-center gap-10 md:grid-cols-[3fr_2fr]">
+<header class="relative overflow-hidden bg-paper px-5 py-20 sm:px-10 lg:flex lg:min-h-[min(94vh,56rem)] lg:items-center lg:py-16">
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-14 xl:grid-cols-[1fr_27rem] xl:gap-8">
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.3em] text-mauve-deep">Hi, I'm</p>
-      <h1 class="mt-4 font-display text-5xl leading-[1.05] text-ink sm:text-6xl lg:text-7xl">{site.name}</h1>
-      <p class="mt-5 text-sm uppercase tracking-[0.3em] text-slate">
+      <h1 class="mt-5 font-display text-6xl font-light leading-[0.9] tracking-[-0.035em] text-ink sm:text-7xl xl:text-[clamp(4.5rem,6.2vw,9.25rem)]">
+        <span class="block">{firstNames}</span>
+        <span class="block">{surname}</span>
+      </h1>
+      <p class="mt-8 text-sm uppercase tracking-[0.3em] text-slate">
         {site.title} <span aria-hidden="true">·</span> Front-end focused
       </p>
-      <div aria-hidden="true" class="mt-6 h-px w-20 bg-mauve"></div>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate">{site.tagline}</p>
+      <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate">{site.tagline}</p>
       <div class="mt-10 flex flex-wrap items-center gap-6">
         <a href="#projects" class="rounded-sm bg-mauve px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-mauve-deep">
           View projects
@@ -27,35 +52,32 @@ const { thumbs = [] } = Astro.props;
       </div>
     </div>
     {
-      thumbs.length > 0 ? (
-        <div class="relative hidden lg:block">
-          {/* Decorative: the list is rendered twice and scrolled by half its height, so the loop has no seam. */}
-          <div data-hero-loop aria-hidden="true" class="hero-loop h-[34rem] overflow-hidden">
-            <ul class="hero-loop-track">
-              {[...thumbs, ...thumbs].map((t) => (
-                <li class="pb-5">
-                  <img
-                    src={t.src}
-                    srcset={t.srcset}
-                    sizes="22rem"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    class="aspect-[16/10] w-full rounded-sm object-cover shadow-md ring-1 ring-ink/5"
+      cards.length > 0 ? (
+        <div class="relative">
+          <p aria-hidden="true" class="mb-6 -rotate-6 font-hand text-[1.625rem] leading-none text-mauve-deep xl:absolute xl:top-6 xl:left-0 xl:z-30 xl:mb-0">
+            a few things I've built
+            <svg viewBox="0 0 50 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mt-1 ml-24 h-9 w-12 rotate-90 xl:rotate-0">
+              <path d="M4 4 C 10 22, 26 30, 44 30" />
+              <path d="M37 24 L45 30 L37 35" />
+            </svg>
+          </p>
+          <ul class="grid gap-8 sm:grid-cols-2 xl:block xl:h-[33rem]">
+            {cards.map((c, i) => (
+              <li class:list={['relative w-full max-w-[18rem] justify-self-center xl:w-[17rem]', mobileTilt[i], spots[i]]}>
+                <span aria-hidden="true" class:list={['tape -top-3', tapeSpot[i], c.type === 'client' ? 'tape-rosewood' : i === 2 ? 'tape-eucalyptus' : '']} />
+                <a href={`/projects/${c.slug}/`} class="group block rounded-md">
+                  <span class="sr-only">{c.title}</span>
+                  <FramedShot
+                    image={{ ...c.image, alt: '' }}
+                    sizes="18rem"
+                    type={c.type}
+                    caption={{ title: c.title, meta: c.meta }}
+                    class="transition-shadow group-hover:shadow-[0_20px_34px_-14px_rgb(55_53_62/0.5)]"
                   />
-                </li>
-              ))}
-            </ul>
-          </div>
-          <button
-            type="button"
-            data-hero-pause
-            aria-pressed="false"
-            aria-label="Pause project slideshow"
-            class="absolute -right-3 bottom-0 grid motion-reduce:hidden h-8 w-8 place-items-center rounded-full bg-paper text-xs text-ink shadow ring-1 ring-ink/10 hover:bg-mist"
-          >
-            <span aria-hidden="true" data-icon>❚❚</span>
-          </button>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       ) : (
         <div data-monogram aria-hidden="true" class="hidden select-none justify-center md:flex">
@@ -65,14 +87,3 @@ const { thumbs = [] } = Astro.props;
     }
   </div>
 </header>
-<script>
-  const button = document.querySelector<HTMLButtonElement>('[data-hero-pause]');
-  const loop = document.querySelector<HTMLElement>('[data-hero-loop]');
-  button?.addEventListener('click', () => {
-    const paused = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} project slideshow`);
-    button.querySelector('[data-icon]')!.textContent = paused ? '▶' : '❚❚';
-    loop?.toggleAttribute('data-paused', paused);
-  });
-</script>
