@@ -17,7 +17,11 @@ const timeline = (await getCollection('timeline')).map((e) => e.data);
 const certificates = (await getCollection('certificates')).map((e) => e.data);
 
 // Every image in src/assets/timeline/ appears on the timeline trail, in filename order.
-const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/timeline/*.{jpg,jpeg,png,webp}', { eager: true });
+// The glob is case-sensitive, so list upper-case extensions too (cameras often save .JPG).
+const photoModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/timeline/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  { eager: true },
+);
 const timelinePhotos = await Promise.all(
   Object.keys(photoModules)
     .sort()

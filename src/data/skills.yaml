@@ -13,4 +13,4 @@
 - id: other
   order: 4
   group: Also worked with
-  items: [Java, Python, PHP, C++, C#, IBM Db2, openGauss]
+  items: [Java, Python, PHP, C++, C#, IBM Db2, openGauss, Prisma ORM]

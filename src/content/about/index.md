@@ -8,7 +8,6 @@ hobbies:
     text: I pick up the guitar to switch my brain off after a day of code. Placeholder, tell the story of how you started and what you like to play.
     photos:
       - { src: ./guitar-1.jpg, alt: Placeholder photo for guitar 1 }
-      - { src: ./guitar-2.jpg, alt: Placeholder photo for guitar 2 }
   - title: Gym and bouldering
     text: The gym keeps me steady, and bouldering is basically debugging with your whole body. Placeholder, add your favourite climb or routine.
     photos:
@@ -23,9 +22,9 @@ hobbies:
   - title: Occasional gamer
     text: Not as much as I used to, but a good story or co-op session still gets me. Placeholder, add the games you keep coming back to.
     photos:
-      - { src: ./gaming-1.jpg, alt: Placeholder photo for gaming 1 }
-      - { src: ./gaming-2.jpg, alt: Placeholder photo for gaming 2 }
-      - { src: ./gaming-3.jpg, alt: Placeholder photo for gaming 3 }
+      - { src: ./gaming-1.png, alt: Placeholder photo for gaming 1 }
+      - { src: ./gaming-2.png, alt: Placeholder photo for gaming 2 }
+      - { src: ./gaming-3.webp, alt: Placeholder photo for gaming 3 }
   - title: Man United, through thick and thin
     text: Matchdays are sacred, even the character-building ones. Placeholder, add your favourite match or player.
     photos:
