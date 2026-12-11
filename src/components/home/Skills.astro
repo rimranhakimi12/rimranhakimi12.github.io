@@ -6,19 +6,41 @@ interface Props {
 }
 const groups = [...Astro.props.groups].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 ---
-<Section id="skills" label="Tech stack" heading="Skills & tools" tone="mist">
-  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {
-      groups.map(({ group, items }) => (
-        <li class="rounded-sm bg-paper p-6 shadow-sm">
-          <h3 class="font-display text-xl">{group}</h3>
-          <ul class="mt-4 flex flex-wrap gap-1.5">
-            {items.map((item) => (
-              <li class="rounded-sm border border-ink/10 px-2 py-0.5 text-sm text-slate">{item}</li>
-            ))}
-          </ul>
-        </li>
-      ))
-    }
-  </ul>
+<Section id="skills" label="Tech stack" heading="Skills & tools" tone="mist" head="editorial">
+  <div class="relative mx-auto max-w-[60rem]">
+    <span aria-hidden="true" class="tape -top-3 left-1/2 -ml-12 -rotate-3"></span>
+    {/* A ruled index card: group names handwritten in the margin, skills written on the lines. */}
+    <div class="index-card relative -rotate-[0.6deg] bg-postcard px-6 pt-8 pb-10 shadow-[0_24px_44px_-22px_rgb(55_53_62/0.45)] md:pr-12 md:pl-0">
+      <p class="font-display text-xl text-ink md:pl-[15rem]">What I work with</p>
+      <dl class="lines mt-4 md:grid md:grid-cols-[13.75rem_1fr]">
+        {
+          groups.map(({ group, items }) => (
+            <>
+              <dt class="font-hand text-[1.5625rem] leading-[2.75rem] text-mauve-deep md:pr-5 md:text-right">{group}</dt>
+              <dd class="mb-[2.75rem] text-[0.9375rem] leading-[2.75rem] text-ink md:mb-0 md:pl-6">{items.join(' · ')}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
 </Section>
+
+<style>
+  /* Faint ruled lines, one per 2.75rem text line, so the writing sits on them. */
+  .lines {
+    background: repeating-linear-gradient(transparent 0 calc(2.75rem - 1px), rgb(79 102 96 / 0.22) calc(2.75rem - 1px) 2.75rem);
+  }
+  /* The red margin line (rosewood), only where names sit in the margin. */
+  @media (min-width: 48rem) {
+    .index-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 13.75rem;
+      width: 1.5px;
+      background: rgb(148 88 90 / 0.55);
+    }
+  }
+</style>

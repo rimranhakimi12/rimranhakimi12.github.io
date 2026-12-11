@@ -121,3 +121,11 @@ test('timeline: trail artwork with photos only when photos exist', async () => {
   expect(without).not.toContain('data-trail');
   expect(without).not.toMatch(/<img\b/);
 });
+
+test('skills: one index card, handwritten group names, items as a dotted line', async () => {
+  const html = await container.renderToString(Skills, { props: { groups: [{ group: 'Front-end', items: ['React', 'Astro'] }] } });
+  expect(html).toContain('What I work with');
+  expect(html).toMatch(/<dt[^>]*font-hand[^>]*>\s*Front-end\s*<\/dt>/);
+  expect(html).toMatch(/<dd[^>]*>\s*React · Astro\s*<\/dd>/);
+  expect(html).toMatch(/class="[^"]*\btape\b[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="[^"]*\btape\b/);
+});
