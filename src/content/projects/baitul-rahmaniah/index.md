@@ -12,7 +12,7 @@ gallery:
   - { src: ./shot-1.png, alt: Events detail page with a photo carousel, caption: Events }
   - { src: ./shot-2.png, alt: Kids Profile page with cartoon portrait cards, caption: Kids }
   - { src: ./shot-3.png, alt: Strapi Preview panel showing a draft page on the website, caption: Preview }
-architecture: ./architecture.png
+# architecture: ./architecture.png
 ---
 
 ## Overview

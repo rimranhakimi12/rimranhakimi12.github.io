@@ -13,7 +13,7 @@ gallery:
   - { src: ./shot-2.png, alt: Practice session dialog asking a multiple-choice kana question, caption: Practice }
   - { src: ./shot-3.png, alt: Progress page with bar charts, goal calendar and kana mastery tiles, caption: Progress }
   - { src: ./shot-4.png, alt: Grammar lesson sheet with furigana, an example list and a tip callout, caption: Grammar }
-architecture: ./architecture.png
+# architecture: ./architecture.png
 ---
 
 ## Overview

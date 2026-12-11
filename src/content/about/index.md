@@ -36,10 +36,10 @@ tinkering:
     text: Placeholder, what you have modded, what you learned from it, and the tools behind your day-to-day code.
     kit: [VS Code, Claude Code, Prismantis + Herdr, PowerShell]
   - title: Video editing
-    text: Placeholder, what you edit and why.
+    text: What started as a hobby turned into freelance work. I make marketing and educational videos for an education provider, from the first concept and visuals through to animation, captions and the final cut.
     kit: [Adobe Premiere Pro, Adobe After Effects, Canva, GIMP]
   - title: PC building and repair
-    text: Placeholder, builds you have done or machines you have rescued.
+    text: I build and configure PCs for friends, clients and myself, from installing the hardware to tuning and troubleshooting it. I've also recovered data from failing drives with Recuva and R-Studio.
     kit: [Ryzen 5 5600, RTX 2060S, 32GB DDR4, AOC 27" 1440p]
 favourites:
   - { title: Placeholder 1, kind: Anime, image: ./fav-1.jpg }

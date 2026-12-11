@@ -1,33 +1,43 @@
-- id: freelance
-  kind: part-time
-  org: Placeholder Freelance
-  title: Freelance Front-end Developer
-  start: 2025-08-01
-  bullets: ["Placeholder, build landing pages for small businesses."]
-- id: junior-dev-parttime
-  kind: part-time
-  org: Placeholder Studio
-  title: Part-time Web Developer
-  start: 2025-02-01
-  bullets: [Build and maintain client marketing sites., Turn Figma designs into responsive pages.]
-- id: internship
+# kind: education | internship | freelance. Education shows years only.
+- id: baitul-rahmaniah
+  kind: freelance
+  org: Baitul Rahmaniah
+  title: Full-Stack Developer
+  start: 2026-09-01
+  bullets:
+    - Building a bilingual English and Bahasa Melayu website and CMS for a children's home with Next.js, TypeScript, Strapi and PostgreSQL.
+    - Lead client communication on a two-person team, from the kickoff and planning document to regular progress updates.
+    - Own the front-end design and build, and protect the children's privacy by stripping location and camera data from every uploaded photo.
+- id: brain-up-academy
+  kind: freelance
+  org: Brain Up Academy
+  title: Video Editor & Content Creator
+  start: 2026-06-01
+  bullets:
+    - Produce marketing and educational videos for a mental arithmetic and preschool education provider, from concept to final delivery.
+    - Photograph and film training days and turn the footage into promotional content.
+    - Create on-brand marketing visuals in Canva and GIMP, working directly with the founder.
+- id: fedelis
   kind: internship
-  org: Placeholder Tech
-  title: Front-end Developer Intern
-  start: 2024-06-01
-  end: 2024-09-30
-  bullets: [Built dashboard features in React and TypeScript., Improved Lighthouse accessibility score from 78 to 96.]
-- id: degree
+  org: Fedelis Sdn Bhd
+  title: Technical Intern
+  start: 2025-08-01
+  end: 2025-10-31
+- id: mmu
   kind: education
-  org: Placeholder University
-  title: BSc Computer Science
-  start: 2021-09-01
-  end: 2025-06-30
-  bullets: [Final-year project on real-time collaborative editing.]
-- id: diploma
+  org: Multimedia University (MMU), Cyberjaya
+  title: Bachelor of Computer Science (Honours)
+  start: 2023-01-01
+  end: 2026-01-01
+- id: st-regis
+  kind: internship
+  org: The St. Regis Kuala Lumpur
+  title: Engineering Intern
+  start: 2022-03-01
+  end: 2022-07-31
+- id: uitm
   kind: education
-  org: Placeholder Polytechnic
-  title: Diploma in Information Technology
-  start: 2018-07-01
-  end: 2021-05-31
-  bullets: ["Placeholder, final-year project or achievement."]
+  org: Universiti Teknologi MARA (UiTM)
+  title: Diploma in Mechanical Engineering
+  start: 2019-01-01
+  end: 2022-01-01

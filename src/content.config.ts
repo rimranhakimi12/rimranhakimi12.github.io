@@ -31,7 +31,7 @@ const skills = defineCollection({
 const timeline = defineCollection({
   loader: file('src/data/timeline.yaml'),
   schema: z.object({
-    kind: z.enum(['education', 'internship', 'part-time']),
+    kind: z.enum(['education', 'internship', 'freelance']),
     org: z.string(),
     title: z.string(),
     start: z.coerce.date(),
