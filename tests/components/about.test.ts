@@ -44,7 +44,7 @@ test('sections render their items', async () => {
   const tinkering = await container.renderToString(Tinkering, {
     props: { items: [{ title: 'PC building', text: 'Builds', kit: ['Ryzen 5', '27" monitor'] }, { title: 'Editing', text: 'Cuts', kit: [] }] },
   });
-  const [pc, editing] = tinkering.split(/<li class="grid/).slice(1);
+  const [pc, editing] = tinkering.split(/<article\b/).slice(1);
   expect(pc).toMatch(/<h3[^>]*>PC building<\/h3>[\s\S]*The kit[\s\S]*<li[^>]*>Ryzen 5<\/li>[\s\S]*<li[^>]*>27&quot; monitor<\/li>/);
   expect(editing).toMatch(/<h3[^>]*>Editing<\/h3>/);
   expect(editing).not.toContain('The kit');
@@ -85,7 +85,7 @@ test('about page: text-only hero, every section, links back to projects and cont
   const hero = html.match(/<header[^>]*data-about-hero[\s\S]*?<\/header>/)?.[0] ?? '';
   expect(hero).toMatch(/<h1[^>]*>[\s\S]*Hey, I(?:'|&#39;)m Imran\.[\s\S]*<\/h1>/);
   expect(hero).not.toMatch(/<img\b/);
-  for (const heading of ['Things I enjoy', 'Side quests and the kit behind them', 'Favourites shelf', 'Fun numbers']) {
+  for (const heading of ['Things I enjoy', 'Side quests', 'Favourites shelf', 'Fun numbers']) {
     expect(html).toContain(heading);
   }
   expect(html).toMatch(/href="\/#projects"/);
@@ -116,4 +116,21 @@ test('hobbies: editorial head, taped stacks, handwritten counter, trail mask sca
   expect(html).toMatch(/font-hand[^>]*>[\s\S]*data-stack-count/);
   expect(html).not.toMatch(/class="trail-draw[^"]*"[^>]*non-scaling-stroke/);
   expect(html.match(/data-stack-next/g)).toHaveLength(1); // single-photo hobby has no shuffle
+});
+
+test('side quests: cream cards on a stitched eucalyptus band, kit as a ticket, no numbering', async () => {
+  const html = await container.renderToString(Tinkering, {
+    props: {
+      items: [
+        { title: 'PC building', text: 'Builds', kit: ['Ryzen 5'] },
+        { title: 'Editing', text: 'Cuts', kit: [] },
+      ],
+    },
+  });
+  expect(html).toMatch(/<section[^>]*class="[^"]*bg-eucalyptus/);
+  expect(html).toContain('stitch');
+  expect(html).toContain('Side quests');
+  expect(html.match(/<article[^>]*bg-postcard/g)).toHaveLength(2);
+  expect(html.match(/class="[^"]*\bticket\b/g)).toHaveLength(1); // the no-kit card has no ticket
+  expect(html).not.toMatch(/>\s*0[1-9]\s*</);
 });

@@ -5,30 +5,33 @@ interface Props {
   items: { title: string; text: string; kit: string[] }[];
 }
 const { items } = Astro.props;
+
+// Each card sits a little crooked on the workbench (cycled), and gets its own strip of tape.
+const tilts = ['sm:-rotate-1', 'sm:rotate-[0.8deg] lg:translate-y-4', 'sm:-rotate-[0.5deg]'];
+const tapes = ['', 'tape-rosewood', 'tape-eucalyptus'];
 ---
 {
   items.length > 0 && (
-    <Section id="tinkering" label="Tinkering" heading="Side quests and the kit behind them" tone="mist">
-      {/* Workbench rows rather than cards: story on the left, a parts-list panel on the right. */}
-      <ol class="divide-y divide-ink/15 border-y border-ink/15">
+    <Section id="tinkering" label="Tinkering" heading="Side quests" tone="eucalyptus" head="editorial" class="stitch relative">
+      <ul class="grid items-start gap-9 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((t, i) => (
-          <li class="grid gap-x-8 gap-y-5 py-10 md:grid-cols-[3rem_1fr_17rem]">
-            <span aria-hidden="true" class="font-display text-2xl text-mauve-deep">{String(i + 1).padStart(2, '0')}</span>
-            <div class:list={[t.kit.length === 0 && 'md:col-span-2']}>
-              <h3 class="font-display text-2xl text-ink">{t.title}</h3>
-              <p class="mt-3 max-w-prose leading-relaxed text-slate">{t.text}</p>
-            </div>
-            {t.kit.length > 0 && (
-              <div class="rounded-sm border border-ink/15 bg-paper px-5 py-4">
-                <p class="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-mauve-deep">The kit</p>
-                <ul class="mt-2 divide-y divide-dotted divide-ink/25 text-sm text-ink">
-                  {t.kit.map((item) => <li class="py-1.5">{item}</li>)}
-                </ul>
-              </div>
-            )}
+          <li class:list={['relative', tilts[i % tilts.length]]}>
+            <span aria-hidden="true" class:list={['tape -top-3 left-1/2 -ml-12 rotate-3', tapes[i % tapes.length]]} />
+            <article class="bg-postcard px-7 pt-8 pb-7 text-ink shadow-[0_24px_44px_-22px_rgb(0_0_0/0.45)]">
+              <h3 class="font-display text-2xl leading-tight">{t.title}</h3>
+              <p class="mt-3.5 leading-relaxed text-slate">{t.text}</p>
+              {t.kit.length > 0 && (
+                <div class="ticket relative mt-6 border border-ink/10 bg-paper py-3.5 pr-4 pl-8">
+                  <p class="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-mauve-deep">The kit</p>
+                  <ul class="mt-1.5 divide-y divide-dotted divide-ink/25 text-sm text-ink">
+                    {t.kit.map((item) => <li class="py-1">{item}</li>)}
+                  </ul>
+                </div>
+              )}
+            </article>
           </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   )
 }

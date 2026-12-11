@@ -115,6 +115,19 @@
   .tape-rosewood {
     background: rgb(148 88 90 / 0.5);
   }
+  /* Ticket stub: a notch punched in the left edge and a dashed tear line. The element supplies
+     its own padding, background and position: relative. */
+  .ticket {
+    mask: radial-gradient(circle 6px at 0 50%, transparent 98%, #000);
+  }
+  .ticket::before {
+    content: "";
+    position: absolute;
+    left: 0.9rem;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    border-left: 1.5px dashed rgb(55 53 62 / 0.25);
+  }
 }
 
 /* About page: stacked polaroids. data-pos 0 is the top card; --tilt alternates per hobby. */

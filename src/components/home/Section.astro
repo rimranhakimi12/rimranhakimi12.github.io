@@ -3,14 +3,15 @@ interface Props {
   id: string;
   label: string;
   heading: string;
-  tone?: 'paper' | 'mist' | 'slate';
+  tone?: 'paper' | 'mist' | 'slate' | 'eucalyptus';
   /** 'editorial' (home page redesign): oversized heading with a hairline rule. 'classic' is the About page style. */
   head?: 'classic' | 'editorial';
   class?: string;
 }
 const { id, label, heading, tone = 'paper', head = 'classic', class: className } = Astro.props;
-const toneClass = { paper: 'bg-paper text-ink', mist: 'bg-mist text-ink', slate: 'bg-slate text-paper' }[tone];
-const labelClass = tone === 'slate' ? 'text-mist' : 'text-mauve-deep';
+const toneClass = { paper: 'bg-paper text-ink', mist: 'bg-mist text-ink', slate: 'bg-slate text-paper', eucalyptus: 'bg-eucalyptus text-paper' }[tone];
+// Mist and mauve fail contrast on eucalyptus, so its label is paper.
+const labelClass = { paper: 'text-mauve-deep', mist: 'text-mauve-deep', slate: 'text-mist', eucalyptus: 'text-paper' }[tone];
 const editorial = head === 'editorial';
 ---
 <section id={id} aria-labelledby={`${id}-heading`} class:list={['scroll-mt-16 px-5 py-20 sm:px-10 lg:scroll-mt-0 lg:py-24', toneClass, className]}>
