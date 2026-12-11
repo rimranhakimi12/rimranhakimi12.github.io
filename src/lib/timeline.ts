@@ -11,7 +11,13 @@ export function groupByYear<T extends { start: Date }>(entries: readonly T[]): {
   return groups;
 }
 
-/** The caption for a photo path, matched on its exact filename (case and extension included). */
+/**
+ * The caption for a photo path, matched on its filename ignoring case. Windows checkouts can
+ * keep a different filename case than git (and the Linux build) has, so exact matching would
+ * silently drop captions on deploy.
+ */
 export function photoCaption(path: string, captions: ReadonlyMap<string, string>): string | undefined {
-  return captions.get(path.split('/').pop() ?? '');
+  const name = (path.split('/').pop() ?? '').toLowerCase();
+  for (const [file, caption] of captions) if (file.toLowerCase() === name) return caption;
+  return undefined;
 }

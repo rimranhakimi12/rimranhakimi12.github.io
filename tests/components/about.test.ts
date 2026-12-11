@@ -71,16 +71,17 @@ test('hobby photos stack, top card first, with a shuffle button only when there 
   expect(guitarItem).not.toMatch(/<button/);
 });
 
+// Fixture data: the content store is not available to tests on a fresh clone (CI).
+const aboutData = {
+  greeting: "Hey, I'm Imran.",
+  hobbies: [{ title: 'Guitar', text: 'Strum', photos: [] }],
+  tinkering: [{ title: 'PC building', text: 'Builds', kit: [] }],
+  favourites: [{ title: 'Fav', kind: 'Anime' }],
+  stats: [{ value: '+1', label: 'Songs' }],
+};
+
 test('about page: text-only hero, every section, links back to projects and contact', async () => {
-  // Fixture data: the content store is not available to tests on a fresh clone (CI).
-  const data = {
-    greeting: "Hey, I'm Imran.",
-    hobbies: [{ title: 'Guitar', text: 'Strum', photos: [] }],
-    tinkering: [{ title: 'PC building', text: 'Builds', kit: [] }],
-    favourites: [{ title: 'Fav', kind: 'Anime' }],
-    stats: [{ value: '+1', label: 'Songs' }],
-  };
-  const html = await container.renderToString(AboutView, { props: { data }, slots: { default: '<p>Intro</p>' } });
+  const html = await container.renderToString(AboutView, { props: { data: aboutData }, slots: { default: '<p>Intro</p>' } });
   const hero = html.match(/<header[^>]*data-about-hero[\s\S]*?<\/header>/)?.[0] ?? '';
   expect(hero).toMatch(/<h1[^>]*>[\s\S]*Hey, I(?:'|&#39;)m Imran\.[\s\S]*<\/h1>/);
   expect(hero).not.toMatch(/<img\b/);
@@ -89,4 +90,14 @@ test('about page: text-only hero, every section, links back to projects and cont
   }
   expect(html).toMatch(/href="\/#projects"/);
   expect(html).toMatch(/href="\/#contact"/);
+});
+
+test('about page: large greeting, decorative aside, thanks on a stitched rosewood band', async () => {
+  const html = await container.renderToString(AboutView, { props: { data: aboutData }, slots: { default: '<p>Intro</p>' } });
+  const hero = html.match(/<header[^>]*data-about-hero[\s\S]*?<\/header>/)?.[0] ?? '';
+  expect(hero).toMatch(/<h1[^>]*font-light/);
+  expect(hero).toMatch(/aria-hidden="true"[^>]*>[\s\S]*the off-duty bits/);
+  const thanks = html.match(/<section[^>]*aria-labelledby="thanks-heading"[^>]*>/)?.[0] ?? '';
+  expect(thanks).toContain('bg-rosewood');
+  expect(thanks).toContain('stitch');
 });

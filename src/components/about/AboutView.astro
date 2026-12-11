@@ -10,13 +10,24 @@ interface Props {
 }
 const { data } = Astro.props;
 ---
-<header data-about-hero class="bg-paper px-5 pt-16 pb-12 sm:px-10 lg:pt-24">
-  <div class="mx-auto max-w-5xl">
+<header data-about-hero class="bg-paper px-5 pt-16 pb-16 sm:px-10 lg:pt-24 lg:pb-20">
+  <div class="mx-auto max-w-6xl">
     <a href="/" class="text-xs uppercase tracking-[0.18em] text-slate hover:text-ink hover:underline">← Back to home</a>
     <p class="mt-10 text-xs font-semibold uppercase tracking-[0.3em] text-mauve-deep">About me, the casual version</p>
-    <h1 class="mt-4 font-display text-5xl leading-tight text-ink sm:text-6xl">{data.greeting}</h1>
-    <div class="case-body mt-6 max-w-2xl text-lg">
-      <slot />
+    <h1 class="mt-4 font-display text-6xl font-light leading-[0.92] tracking-[-0.035em] text-ink sm:text-7xl xl:text-[clamp(4.5rem,7vw,7.5rem)]">
+      {data.greeting}
+    </h1>
+    <div class="mt-8 grid items-end gap-10 lg:grid-cols-[1fr_18rem]">
+      <div class="case-body max-w-2xl text-lg">
+        <slot />
+      </div>
+      <p aria-hidden="true" class="hidden -rotate-[4deg] font-hand text-[1.75rem] leading-tight text-mauve-deep lg:block">
+        the off-duty bits,<br />scroll on
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="mt-1.5 ml-8 h-11 w-11">
+          <path d="M10 4 C 30 14, 30 28, 22 40" />
+          <path d="M15 34 L22 41 L28 33" />
+        </svg>
+      </p>
     </div>
   </div>
 </header>
@@ -26,14 +37,14 @@ const { data } = Astro.props;
 <Favourites items={data.favourites} />
 <Stats items={data.stats} />
 
-<section aria-labelledby="thanks-heading" class="bg-paper px-5 py-20 text-center sm:px-10">
-  <h2 id="thanks-heading" class="font-display text-3xl sm:text-4xl">Thanks for stopping by!</h2>
-  <p class="mt-3 text-slate">Now that you know the person, come see the work.</p>
-  <div class="mt-8 flex flex-wrap justify-center gap-6">
-    <a href="/#projects" class="rounded-sm bg-mauve px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-mauve-deep">
+<section aria-labelledby="thanks-heading" class="stitch relative bg-rosewood px-5 py-24 text-center text-paper sm:px-10 lg:py-28">
+  <h2 id="thanks-heading" class="font-display text-5xl font-light leading-none tracking-tight lg:text-7xl">Thanks for stopping by!</h2>
+  <p class="mt-5 text-lg">Now that you know the person, come see the work.</p>
+  <div class="mt-10 flex flex-wrap justify-center gap-7">
+    <a href="/#projects" class="rounded-sm bg-postcard px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:bg-white">
       See my projects
     </a>
-    <a href="/#contact" class="self-center border-b border-ink pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-ink hover:border-mauve hover:text-mauve-deep">
+    <a href="/#contact" class="self-center border-b border-paper pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-paper hover:border-white hover:text-white">
       Say hi
     </a>
   </div>
