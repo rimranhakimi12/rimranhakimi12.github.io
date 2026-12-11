@@ -27,6 +27,7 @@ export default function Lightbox({ images }: { images: LightboxImage[] }) {
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ x: number; y: number } | null>(null);
+  const [dragging, setDragging] = useState(false);
   const [index, setIndex] = useState(0);
   const [view, setView] = useState<View>(IDENTITY);
   const current = images[index];
@@ -70,6 +71,7 @@ export default function Lightbox({ images }: { images: LightboxImage[] }) {
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (view.s === 1) return;
     dragRef.current = { x: e.clientX, y: e.clientY };
+    setDragging(true);
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -81,7 +83,10 @@ export default function Lightbox({ images }: { images: LightboxImage[] }) {
     dragRef.current = { x: e.clientX, y: e.clientY };
     setView((v) => clamp({ s: v.s, x: v.x + dx, y: v.y + dy }, w, h));
   };
-  const endDrag = () => (dragRef.current = null);
+  const endDrag = () => {
+    dragRef.current = null;
+    setDragging(false);
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDialogElement>) => {
     if (e.key === 'ArrowRight') go(1);
@@ -171,7 +176,11 @@ export default function Lightbox({ images }: { images: LightboxImage[] }) {
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,
                 transformOrigin: '0 0',
               }}
-              className="block max-h-[85dvh] w-full bg-contain bg-center bg-no-repeat object-contain"
+              // Ease between zoom steps (CSS retargets mid-transition, so rapid wheel ticks glide);
+              // no easing while dragging, so the image stays under the pointer.
+              className={`block max-h-[85dvh] w-full bg-contain bg-center bg-no-repeat object-contain ${
+                dragging ? '' : 'transition-transform duration-200 ease-out motion-reduce:transition-none'
+              }`}
             />
           </div>
           <div className="flex items-center justify-center gap-3">

@@ -152,6 +152,12 @@ html:has(dialog[open]) {
       animation-timeline: --trail;
       animation-range: entry 0% entry 75%;
     }
+    /* Trails drawn top-down through a tall section: the drawn tip tracks the
+       middle of the viewport, starting as the box's top reaches it and
+       finishing as its bottom does. */
+    .trail-draw-follow {
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
   }
 }
 @keyframes trail-draw {

@@ -36,6 +36,11 @@ test('each personal section renders nothing when its list is empty', async () =>
 test('sections render their items', async () => {
   const hobbies = await container.renderToString(Hobbies, { props: { items: [{ title: 'Guitar', text: 'Strum', photos: [] }] } });
   expect(hobbies).toMatch(/<h3[^>]*>Guitar<\/h3>/);
+  expect(hobbies).not.toContain('data-hobby-trail'); // one row: nothing to weave between
+  const two = await container.renderToString(Hobbies, {
+    props: { items: [{ title: 'Guitar', text: 'Strum', photos: [] }, { title: 'Gym', text: 'Lift', photos: [] }] },
+  });
+  expect(two).toMatch(/<svg[^>]*data-hobby-trail[^>]*aria-hidden="true"|<svg[^>]*aria-hidden="true"[^>]*data-hobby-trail/);
   const tinkering = await container.renderToString(Tinkering, {
     props: { items: [{ title: 'PC building', text: 'Builds', kit: ['Ryzen 5', '27" monitor'] }, { title: 'Editing', text: 'Cuts', kit: [] }] },
   });
