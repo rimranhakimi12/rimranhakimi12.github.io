@@ -8,15 +8,16 @@ const { items } = Astro.props;
 ---
 {
   items.length > 0 && (
-    <Section id="numbers" label="By the numbers" heading="Fun numbers" tone="slate">
-      <ul class="grid grid-cols-2 gap-8 lg:grid-cols-4">
+    <Section id="numbers" label="By the numbers" heading="Fun numbers" tone="slate" head="editorial">
+      <ul class="grid grid-cols-2 gap-y-10 border-t border-mist/20 lg:grid-cols-4">
         {items.map((s) => (
-          <li>
-            <p class="font-display text-5xl text-white">{s.value}</p>
-            <p class="mt-2 text-xs uppercase tracking-[0.2em] text-mist">{s.label}</p>
+          <li class="pt-7 pr-6 lg:border-l lg:border-mist/20 lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
+            <p class="font-display text-5xl font-light leading-none tracking-tight text-white lg:text-[4.75rem]">{s.value}</p>
+            <p class="mt-3 text-xs uppercase tracking-[0.2em] text-mist">{s.label}</p>
           </li>
         ))}
       </ul>
+      <p aria-hidden="true" class="mt-10 inline-block -rotate-2 font-hand text-[1.625rem] text-mist">and counting.</p>
     </Section>
   )
 }

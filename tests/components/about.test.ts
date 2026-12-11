@@ -134,3 +134,13 @@ test('side quests: cream cards on a stitched eucalyptus band, kit as a ticket, n
   expect(html.match(/class="[^"]*\bticket\b/g)).toHaveLength(1); // the no-kit card has no ticket
   expect(html).not.toMatch(/>\s*0[1-9]\s*</);
 });
+
+test('favourites and numbers: editorial heads, taped framed covers, handwritten aside', async () => {
+  const favs = await container.renderToString(Favourites, { props: { items: [{ title: 'Fav', kind: 'Anime', image: guitar }] } });
+  expect(favs).toContain('data-head-rule');
+  expect(favs).toMatch(/class="[^"]*\btape\b[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="[^"]*\btape\b/);
+  expect(favs).toMatch(/bg-postcard[\s\S]*alt="Fav cover"/);
+  const stats = await container.renderToString(Stats, { props: { items: [{ value: '+1', label: 'Songs' }] } });
+  expect(stats).toContain('data-head-rule');
+  expect(stats).toMatch(/aria-hidden="true"[^>]*>\s*and counting\./);
+});

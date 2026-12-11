@@ -7,18 +7,25 @@ interface Props {
   items: { title: string; kind: string; image?: ImageMetadata }[];
 }
 const { items } = Astro.props;
+// Tape colour per cover, for variety only.
+const tapes = ['', 'tape-rosewood', 'tape-eucalyptus'];
 ---
 {
   items.length > 0 && (
-    <Section id="favourites" label="All-time picks" heading="Favourites shelf">
-      <ul class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+    <Section id="favourites" label="All-time picks" heading="Favourites shelf" head="editorial">
+      <ul class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
         {items.map((f, i) => (
-          <li class:list={['transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0', i % 2 ? 'rotate-1' : '-rotate-1']}>
+          <li class:list={['relative transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0', i % 2 ? 'sm:rotate-[1.5deg] sm:translate-y-2.5' : 'sm:-rotate-[1.5deg]']}>
             {f.image && (
-              <Image src={f.image} alt={`${f.title} cover`} widths={[240, 400]} sizes="(min-width: 1024px) 10rem, 45vw" class="aspect-[2/3] w-full rounded-lg object-cover shadow-md" />
+              <>
+                <span aria-hidden="true" class:list={['tape -top-2.5 left-1/2 h-5 w-16 -ml-8', tapes[i % tapes.length]]} />
+                <div class="bg-postcard p-2 shadow-[0_14px_26px_-14px_rgb(55_53_62/0.5)] ring-1 ring-ink/5">
+                  <Image src={f.image} alt={`${f.title} cover`} widths={[240, 400]} sizes="(min-width: 1024px) 10rem, 45vw" class="aspect-[2/3] w-full object-cover" />
+                </div>
+              </>
             )}
-            <p class="mt-3 text-sm font-medium text-ink">{f.title}</p>
-            <p class="text-xs uppercase tracking-[0.15em] text-slate">{f.kind}</p>
+            <p class="mt-4 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-mauve-deep">{f.kind}</p>
+            <p class="mt-0.5 font-display text-base text-ink">{f.title}</p>
           </li>
         ))}
       </ul>
