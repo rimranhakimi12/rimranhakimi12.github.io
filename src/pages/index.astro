@@ -22,12 +22,13 @@ const photoModules = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/timeline/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
   { eager: true },
 );
+const captions = new Map((await getCollection('timelinePhotos')).map((e) => [e.id, e.data.caption]));
 const timelinePhotos = await Promise.all(
   Object.keys(photoModules)
     .sort()
     .map(async (path) => {
       const img = await getImage({ src: photoModules[path].default, widths: [320, 640], format: 'webp' });
-      return { src: img.src, srcset: img.srcSet.attribute };
+      return { src: img.src, srcset: img.srcSet.attribute, caption: captions.get(path.split('/').pop()!) };
     }),
 );
 

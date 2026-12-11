@@ -1,0 +1,10 @@
+# Captions for the timeline polaroids, handwritten under each photo.
+# id = the exact filename in src/assets/timeline/ (case matters). Photos without an entry show no caption.
+- id: memory-1.jpg
+  caption: filming a training day
+- id: memory-2.JPG
+  caption: the Fedelis crew
+- id: memory-3.jpeg
+  caption: on booth duty
+- id: memory-4.JPEG
+  caption: pump room rounds

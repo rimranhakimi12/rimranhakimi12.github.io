@@ -129,3 +129,31 @@ test('skills: one index card, handwritten group names, items as a dotted line', 
   expect(html).toMatch(/<dd[^>]*>\s*React · Astro\s*<\/dd>/);
   expect(html).toMatch(/class="[^"]*\btape\b[^"]*"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="[^"]*\btape\b/);
 });
+
+test('timeline: year markers, kind colours, Study & work heading', async () => {
+  const html = await container.renderToString(Timeline, { props: { entries: timeline } });
+  const years = ['2025', '2024', '2021'].map((y) => html.indexOf(`>${y}<`));
+  expect(years.every((i) => i > -1)).toBe(true);
+  expect(years).toEqual([...years].sort((a, b) => a - b));
+  expect(html).toContain('Study &amp; work');
+  expect(html).toMatch(/bg-rosewood[^>]*>\s*Freelance/);
+  expect(html).toMatch(/bg-mauve[^>]*>\s*Internship/);
+  expect(html).toMatch(/bg-eucalyptus[^>]*>\s*Education/);
+});
+
+test('timeline: captions only for photos that have one', async () => {
+  const photos = [{ src: '/p1.webp', caption: 'on booth duty' }, { src: '/p2.webp' }];
+  const html = await container.renderToString(Timeline, { props: { entries: timeline, photos } });
+  expect(html).toContain('on booth duty');
+  expect(html.match(/data-caption/g)).toHaveLength(2); // desktop board + mobile strip, p1 only
+});
+
+test('timeline: trail photos stay absolutely placed and the reveal mask scales with the board', async () => {
+  const photos = [1, 2].map((n) => ({ src: `/p${n}.webp` }));
+  const html = await container.renderToString(Timeline, { props: { entries: timeline, photos } });
+  const board = html.match(/<div[^>]*data-trail[\s\S]*?<\/div>\s*<ul/)?.[0] ?? '';
+  // A `relative` class would override `absolute` and drop the photos into normal flow, off the trail.
+  for (const fig of board.match(/<figure[^>]*>/g) ?? []) expect(fig).not.toMatch(/\brelative\b/);
+  // non-scaling-stroke on the mask path measures the dash in screen px, so a tall board is never fully revealed.
+  expect(board).not.toMatch(/class="trail-draw"[^>]*non-scaling-stroke/);
+});

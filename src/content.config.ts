@@ -40,6 +40,12 @@ const timeline = defineCollection({
   }),
 });
 
+// Captions for the timeline photos, keyed by the photo's filename.
+const timelinePhotos = defineCollection({
+  loader: file('src/data/timeline-photos.yaml'),
+  schema: z.object({ caption: z.string() }),
+});
+
 const certificates = defineCollection({
   loader: file('src/data/certificates.yaml'),
   schema: z.object({ name: z.string(), issuer: z.string(), date: z.coerce.date(), verifyUrl: z.url() }),
@@ -66,4 +72,4 @@ const about = defineCollection({
     }),
 });
 
-export const collections = { projects, skills, timeline, certificates, about };
+export const collections = { projects, skills, timeline, timelinePhotos, certificates, about };
