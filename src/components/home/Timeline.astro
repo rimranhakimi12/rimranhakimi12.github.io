@@ -32,11 +32,15 @@ const polaroid = 'rounded-sm bg-white p-2 pb-6 shadow-lg';
 ---
 <Section id="timeline" label="Experience" heading="Study & work timeline" tone="slate">
   <div class:list={['grid gap-12', photos.length > 0 && 'lg:grid-cols-[1fr_minmax(0,24rem)]']}>
-    <ol class="relative space-y-10 border-l border-mist/30 pl-8">
+    <ol class="relative space-y-10 pl-8">
       {
-        entries.map((e) => (
+        entries.map((e, i) => (
           <li class="relative">
-            <span aria-hidden="true" class="absolute -left-[2.3rem] top-1.5 h-3 w-3 rounded-full border-2 border-mist bg-slate" />
+            {/* Segment from this dot's centre to the next dot's centre (gap 2.5rem + dot offset 0.75rem). */}
+            {i < entries.length - 1 && (
+              <span aria-hidden="true" class="absolute -bottom-[3.25rem] -left-8 top-3 w-px -translate-x-1/2 bg-mist/30" />
+            )}
+            <span aria-hidden="true" class="absolute -left-8 top-1.5 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-mist bg-slate" />
             <p class="text-xs uppercase tracking-[0.2em] text-mist">
               <span class="mr-3 rounded-full bg-mauve px-2.5 py-0.5 font-semibold text-white">{kindLabel[e.kind]}</span>
               {e.kind === 'education' ? formatYears(e.start, e.end) : formatPeriod(e.start, e.end)}
@@ -57,7 +61,7 @@ const polaroid = 'rounded-sm bg-white p-2 pb-6 shadow-lg';
       photos.length > 0 && (
         <>
           {/* Desktop: decorative trail with photos pinned along it. */}
-          <div data-trail aria-hidden="true" class="relative hidden min-h-[40rem] lg:block">
+          <div data-trail aria-hidden="true" class="trail relative hidden min-h-[40rem] lg:block">
             <svg viewBox="0 0 400 1000" preserveAspectRatio="none" class="absolute inset-0 h-full w-full overflow-visible">
               <mask id="trail-reveal" maskUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="1040">
                 <path class="trail-draw" d={trail} pathLength="1" fill="none" stroke="white" stroke-width="14" vector-effect="non-scaling-stroke" />
