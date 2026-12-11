@@ -169,3 +169,15 @@ test('certificates: empty state is a photo-corner slot', async () => {
   expect(html).toContain("I'm working toward my first certifications.");
   expect(html).toMatch(/data-corners[^>]*aria-hidden="true"|aria-hidden="true"[^>]*data-corners/);
 });
+
+test('hero: a focused or hovered card comes to the front of the overlapping stack', async () => {
+  const html = await container.renderToString(Hero, { props: { cards: [card(1), card(2), card(3)] } });
+  const items = html.match(/<li[^>]*>/g) ?? [];
+  expect(items).toHaveLength(3);
+  for (const li of items) expect(li).toMatch(/xl:focus-within:z-40[\s\S]*xl:hover:z-40|xl:hover:z-40[\s\S]*xl:focus-within:z-40/);
+});
+
+test('hero: stacked cards are centred, so an odd last card does not sit alone on the left', async () => {
+  const html = await container.renderToString(Hero, { props: { cards: [card(1), card(2), card(3)] } });
+  expect(html).toMatch(/<ul[^>]*class="[^"]*flex-wrap[^"]*justify-center/);
+});

@@ -35,3 +35,9 @@ test('spread: no gallery means no tucked-behind screenshot', async () => {
   const html = await container.renderToString(ProjectSpread, { props: { project: noGallery } });
   expect(html.match(/<img\b/g)).toHaveLength(1);
 });
+
+test('spread: the ticket and type tag let clicks through to the case-study link', async () => {
+  const html = await container.renderToString(ProjectSpread, { props: { project: base } });
+  expect(html).toMatch(/<dl[^>]*class="[^"]*ticket[^"]*pointer-events-none/);
+  expect(html).toMatch(/<span[^>]*pointer-events-none[^>]*>\s*Client\s*<\/span>/);
+});

@@ -57,7 +57,7 @@ const facts = [
       <a href={`/projects/${p.slug}/`} class="after:absolute after:inset-0 after:content-[''] hover:text-mauve-deep">{p.title}</a>
     </h3>
     <p class="mt-4 max-w-md text-lg leading-relaxed text-slate">{p.subtitle}</p>
-    <dl class="ticket relative mt-7 flex w-fit max-w-full flex-wrap gap-x-7 gap-y-3 border border-ink/10 bg-postcard py-4 pr-6 pl-8">
+    <dl class="ticket pointer-events-none relative mt-7 flex w-fit max-w-full flex-wrap gap-x-7 gap-y-3 border border-ink/10 bg-postcard py-4 pr-6 pl-8">
       {
         facts.map(([label, value]) => (
           <div>

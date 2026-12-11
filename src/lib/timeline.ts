@@ -10,3 +10,8 @@ export function groupByYear<T extends { start: Date }>(entries: readonly T[]): {
   }
   return groups;
 }
+
+/** The caption for a photo path, matched on its exact filename (case and extension included). */
+export function photoCaption(path: string, captions: ReadonlyMap<string, string>): string | undefined {
+  return captions.get(path.split('/').pop() ?? '');
+}
