@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, expect, test } from 'vitest';
 import Lightbox from '../../src/components/islands/Lightbox';
@@ -62,4 +62,20 @@ test('Tab stays within the open dialog', async () => {
     await user.tab();
     expect(dialog).toContainElement(document.activeElement as HTMLElement);
   }
+});
+
+test('wheel zooms the preview up to 4x; switching image resets zoom', async () => {
+  const user = userEvent.setup();
+  render(<Lightbox images={images} />);
+  await user.click(screen.getByRole('button', { name: /Screen 1/ }));
+  const frame = screen.getByRole('dialog', { hidden: true }).querySelector('img')!.parentElement!;
+  expect(screen.getByText('Scroll to zoom')).toBeTruthy();
+
+  fireEvent.wheel(frame, { deltaY: -200 });
+  expect(screen.getByText(/^\d+% · drag to move/)).toBeTruthy();
+  for (let i = 0; i < 20; i++) fireEvent.wheel(frame, { deltaY: -500 });
+  expect(screen.getByText(/^400% /)).toBeTruthy();
+
+  await user.click(screen.getByRole('button', { name: 'Next image', hidden: true }));
+  expect(screen.getByText('Scroll to zoom')).toBeTruthy();
 });

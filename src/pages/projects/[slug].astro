@@ -28,7 +28,8 @@ const { Content } = await render(project);
 const gallery = await Promise.all(
   data.gallery.map(async (g) => ({
     thumb: (await getImage({ src: g.src, width: 640, format: 'webp' })).src,
-    full: (await getImage({ src: g.src, width: 1600, format: 'webp' })).src,
+    // Wide enough to stay sharp when zoomed in; never upscaled past the source.
+    full: (await getImage({ src: g.src, width: Math.min(g.src.width, 2400), format: 'webp' })).src,
     alt: g.alt,
     caption: g.caption,
   })),

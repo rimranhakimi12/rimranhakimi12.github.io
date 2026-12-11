@@ -130,6 +130,13 @@
   }
 }
 
+/* No page scrolling behind an open modal (e.g. the screenshot lightbox).
+   The stable gutter stops the page shifting when the scrollbar goes away. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* Timeline trail draws itself as its box scrolls into view. The timeline is
    the trail box itself, and the draw finishes during "entry" (before the box's
    top reaches the viewport top), so the top end is never off screen while it
