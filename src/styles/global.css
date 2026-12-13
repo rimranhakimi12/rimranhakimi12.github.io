@@ -169,6 +169,22 @@
   }
 }
 
+/* Home hero: a taped project card lifts and straightens when hovered or focused (the pose is
+   set with utilities in Hero.astro). Its raised z-index is held until it has settled back,
+   so the card doesn't dip behind its neighbours mid-transition. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-card {
+    transition:
+      rotate 0.3s ease-out,
+      translate 0.3s ease-out,
+      scale 0.3s ease-out,
+      z-index 0s 0.3s;
+  }
+  .hero-card:is(:hover, :focus-within) {
+    transition-delay: 0s;
+  }
+}
+
 /* No page scrolling behind an open modal (e.g. the screenshot lightbox).
    The stable gutter stops the page shifting when the scrollbar goes away. */
 html:has(dialog[open]) {

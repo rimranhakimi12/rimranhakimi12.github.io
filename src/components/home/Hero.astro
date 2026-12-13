@@ -63,7 +63,7 @@ const tapeSpot = ['right-10 rotate-[8deg]', 'left-20 -rotate-6', 'right-16 rotat
           </p>
           <ul class="flex flex-wrap justify-center gap-8 xl:block xl:h-[33rem]">
             {cards.map((c, i) => (
-              <li class:list={['relative w-full max-w-[18rem] xl:w-[17rem] xl:focus-within:z-40 xl:hover:z-40', mobileTilt[i], spots[i]]}>
+              <li class:list={['hero-card relative w-full max-w-[18rem] xl:w-[17rem] xl:focus-within:z-40 xl:focus-within:-translate-y-2 xl:focus-within:scale-[1.03] xl:focus-within:rotate-0 xl:hover:z-40 xl:hover:-translate-y-2 xl:hover:scale-[1.03] xl:hover:rotate-0', mobileTilt[i], spots[i]]}>
                 <span aria-hidden="true" class:list={['tape -top-3', tapeSpot[i], c.type === 'client' ? 'tape-rosewood' : i === 2 ? 'tape-eucalyptus' : '']} />
                 <a href={`/projects/${c.slug}/`} class="group block rounded-md">
                   <span class="sr-only">{c.title}</span>
@@ -72,7 +72,7 @@ const tapeSpot = ['right-10 rotate-[8deg]', 'left-20 -rotate-6', 'right-16 rotat
                     sizes="18rem"
                     type={c.type}
                     caption={{ title: c.title, meta: c.meta }}
-                    class="transition-shadow group-hover:shadow-[0_20px_34px_-14px_rgb(55_53_62/0.5)]"
+                    class="transition-shadow duration-300 group-hover:shadow-[0_20px_34px_-14px_rgb(55_53_62/0.5)]"
                   />
                 </a>
               </li>
