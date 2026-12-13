@@ -258,7 +258,9 @@ html:has(dialog[open]) {
   }
   & p,
   & ul {
-    @apply text-left text-[1.0625rem] leading-[1.75];
+    /* Justified from tablet width up, hyphenated to keep word gaps even. Phones stay
+       left-aligned: a narrow justified column opens wide gaps between words. */
+    @apply text-left text-[1.0625rem] leading-[1.75] md:text-justify md:hyphens-auto;
   }
   & code {
     @apply rounded-sm bg-ink/5 px-1.5 py-0.5 text-[0.9em];

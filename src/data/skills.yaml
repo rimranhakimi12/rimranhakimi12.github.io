@@ -1,7 +1,7 @@
 - id: frontend
   order: 1
   group: Front-end
-  items: [TypeScript, JavaScript, React, Next.js, Angular, Astro, Tailwind CSS, HTML & CSS, Accessibility]
+  items: [TypeScript, JavaScript, React, Next.js, Angular, Astro, Tailwind CSS, HTML & CSS]
 - id: backend
   order: 2
   group: Back-end & data

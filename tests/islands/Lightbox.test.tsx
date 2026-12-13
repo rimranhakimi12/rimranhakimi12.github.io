@@ -87,3 +87,24 @@ test('thumbnails sit on cream mats with handwritten captions only when captioned
   expect(buttons[0].querySelector('.font-hand')?.textContent).toBe('Caption 1');
   expect(buttons[1].querySelector('.font-hand')).toBeNull();
 });
+
+test('two-finger pinch zooms the preview; pinching back in returns to fit', async () => {
+  const user = userEvent.setup();
+  render(<Lightbox images={images} />);
+  await user.click(screen.getByRole('button', { name: /Screen 1/ }));
+  const frame = screen.getByRole('dialog', { hidden: true }).querySelector('img')!.parentElement!;
+  frame.setPointerCapture = () => {};
+  frame.getBoundingClientRect = () => ({ left: 0, top: 0, width: 400, height: 250 }) as DOMRect;
+  const touch = (type: 'pointerDown' | 'pointerMove' | 'pointerUp', pointerId: number, clientX: number) =>
+    fireEvent[type](frame, { pointerId, clientX, clientY: 125 });
+
+  touch('pointerDown', 1, 150);
+  touch('pointerDown', 2, 250);
+  touch('pointerMove', 2, 350); // fingers 100px → 200px apart
+  expect(screen.getByText(/^200% · drag to move/)).toBeTruthy();
+
+  touch('pointerMove', 2, 160); // squeezed past fit, clamped to 100%
+  touch('pointerUp', 2, 160);
+  touch('pointerUp', 1, 150);
+  expect(screen.getByText('Scroll to zoom')).toBeTruthy();
+});
