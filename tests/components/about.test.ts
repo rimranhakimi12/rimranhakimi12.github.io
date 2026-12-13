@@ -51,6 +51,7 @@ test('sections render their items', async () => {
   const stats = await container.renderToString(Stats, { props: { items: [{ value: '+12', label: 'Songs learned' }] } });
   expect(stats).toContain('+12');
   expect(stats).toContain('Songs learned');
+  expect(stats).toMatch(/class="ticket[^"]*bg-postcard/); // each stat is a ticket stub
 });
 
 test('hobby photos stack, top card first, with a shuffle button only when there is more than one', async () => {

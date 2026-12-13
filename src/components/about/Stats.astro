@@ -5,15 +5,24 @@ interface Props {
   items: { value: string; label: string }[];
 }
 const { items } = Astro.props;
+// Each stat is a ticket stub, tilted and (on wide screens) dropped a little, for a loose pile.
+const tilts = ['-rotate-[1.5deg]', 'rotate-1', '-rotate-[0.75deg]', 'rotate-[1.5deg]'];
+const drops = ['', 'lg:translate-y-3.5', 'lg:translate-y-1', 'lg:translate-y-4.5'];
 ---
 {
   items.length > 0 && (
     <Section id="numbers" label="By the numbers" heading="Fun numbers" tone="slate" head="editorial">
-      <ul class="grid grid-cols-2 gap-y-10 border-t border-mist/20 lg:grid-cols-4">
-        {items.map((s) => (
-          <li class="pt-7 pr-6 lg:border-l lg:border-mist/20 lg:pl-6 lg:first:border-l-0 lg:first:pl-0">
-            <p class="font-display text-5xl font-light leading-none tracking-tight text-white lg:text-[4.75rem]">{s.value}</p>
-            <p class="mt-3 text-xs uppercase tracking-[0.2em] text-mist">{s.label}</p>
+      <ul class="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-7">
+        {items.map((s, i) => (
+          // The drop shadow sits on the wrapper so it follows the stub's punched notch.
+          <li class:list={['drop-shadow-[0_12px_12px_rgb(0_0_0/0.3)]', tilts[i % tilts.length], drops[i % drops.length]]}>
+            <div class="ticket relative rounded-[3px] bg-postcard py-5 pr-4 pl-9 text-ink sm:pr-5 sm:pl-11">
+              <p aria-hidden="true" class:list={['text-[0.625rem] font-semibold uppercase tracking-[0.22em]', i % 2 ? 'text-eucalyptus' : 'text-rosewood']}>
+                Admit one
+              </p>
+              <p class="mt-2.5 font-display text-5xl font-light leading-none tracking-tight lg:text-[4.25rem]">{s.value}</p>
+              <p class="mt-3 text-xs uppercase tracking-[0.2em] text-slate">{s.label}</p>
+            </div>
           </li>
         ))}
       </ul>
